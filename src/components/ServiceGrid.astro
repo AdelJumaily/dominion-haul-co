@@ -7,10 +7,10 @@ import { services } from '../config/services';
 
 interface Props {
   locationTitle?: string;
-  /** Dark band (homepage green). Default true for homepage. */
+  /** Kept for callers; photo tiles always use a dark scrim + light type. */
   onDark?: boolean;
 }
-const { locationTitle, onDark = true } = Astro.props;
+const { locationTitle } = Astro.props;
 
 const photos: Record<string, { src: string; alt: string }> = {
   'junk-removal': {
@@ -55,14 +55,6 @@ const shortLabel: Record<string, string> = {
 
 const ordered = [...services].sort((a, b) => a.order - b.order);
 const [lead, ...rest] = ordered;
-
-const titleCls = onDark
-  ? 'text-white group-hover:text-white/90'
-  : 'text-stone-900 group-hover:text-brand';
-const bodyCls = onDark ? 'text-white/75' : 'text-stone-600';
-const overlay = onDark
-  ? 'bg-gradient-to-t from-brand-deep/95 via-brand-deep/40 to-transparent'
-  : 'bg-gradient-to-t from-stone-950/80 via-stone-950/25 to-transparent';
 ---
 
 {
@@ -81,12 +73,15 @@ const overlay = onDark
           decoding="async"
           class="aspect-[4/3] h-full w-full object-cover transition duration-500 ease-out group-hover:scale-[1.03] lg:aspect-auto lg:min-h-[28rem]"
         />
-        <div class:list={['absolute inset-0', overlay]} aria-hidden="true"></div>
+        <div
+          class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"
+          aria-hidden="true"
+        ></div>
         <div class="absolute inset-x-0 bottom-0 p-5 md:p-7">
-          <h3 class:list={['font-heading text-2xl font-extrabold tracking-tight md:text-3xl', titleCls]}>
+          <h3 class="font-heading text-2xl font-extrabold tracking-tight text-white md:text-3xl">
             {shortLabel[lead.id] ?? lead.title}
           </h3>
-          <p class:list={['mt-2 max-w-md text-sm leading-relaxed md:text-base', bodyCls]}>{lead.short}</p>
+          <p class="mt-2 max-w-md text-sm leading-relaxed text-white/80 md:text-base">{lead.short}</p>
         </div>
       </a>
 
@@ -105,12 +100,15 @@ const overlay = onDark
               decoding="async"
               class="aspect-[16/10] h-full w-full object-cover transition duration-500 ease-out group-hover:scale-[1.03]"
             />
-            <div class:list={['absolute inset-0', overlay]} aria-hidden="true"></div>
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"
+              aria-hidden="true"
+            ></div>
             <div class="absolute inset-x-0 bottom-0 p-4 md:p-5">
-              <h3 class:list={['font-heading text-lg font-extrabold tracking-tight md:text-xl', titleCls]}>
+              <h3 class="font-heading text-lg font-extrabold tracking-tight text-white md:text-xl">
                 {shortLabel[s.id] ?? s.title}
               </h3>
-              <p class:list={['mt-1 line-clamp-2 text-sm leading-relaxed', bodyCls]}>{s.short}</p>
+              <p class="mt-1 line-clamp-2 text-sm leading-relaxed text-white/80">{s.short}</p>
             </div>
           </a>
         ))
@@ -136,9 +134,12 @@ const overlay = onDark
             decoding="async"
             class="aspect-[4/3] w-full object-cover transition duration-500 ease-out group-hover:scale-[1.03]"
           />
-          <div class:list={['absolute inset-0', overlay]} aria-hidden="true"></div>
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"
+            aria-hidden="true"
+          ></div>
           <div class="absolute inset-x-0 bottom-0 p-4">
-            <h3 class:list={['font-heading text-base font-extrabold tracking-tight', titleCls]}>
+            <h3 class="font-heading text-base font-extrabold tracking-tight text-white">
               {shortLabel[s.id] ?? s.title}
             </h3>
           </div>
