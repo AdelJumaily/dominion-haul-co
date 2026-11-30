@@ -74,16 +74,6 @@ const hero = images.truckLoad;
 const featuredTier = tiers.find((t) => t.popular) ?? tiers[1];
 const otherTiers = tiers.filter((t) => t.id !== featuredTier.id);
 
-const carousel = [
-  { src: '/images/services/household.webp', label: 'Household junk' },
-  { src: '/images/services/furniture.webp', label: 'Furniture' },
-  { src: '/images/services/appliances.webp', label: 'Appliances' },
-  { src: '/images/services/garage.webp', label: 'Garage cleanouts' },
-  { src: '/images/services/estate.webp', label: 'Estate cleanouts' },
-  { src: '/images/services/yard.webp', label: 'Yard waste' },
-  { src: '/images/services/remodel.webp', label: 'Remodel debris' },
-];
-const carouselLoop = [...carousel, ...carousel];
 ---
 
 <Base
@@ -147,7 +137,7 @@ const carouselLoop = [...carousel, ...carousel];
   </section>
 
   <section class="bg-[#f4f7f5]">
-    <div class="mx-auto max-w-6xl px-4 pt-16 md:pt-20">
+    <div class="mx-auto max-w-6xl px-4 py-16 md:py-20">
       <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
         <div class="max-w-xl">
           <h2 class="font-heading text-3xl font-extrabold tracking-tight text-stone-900 md:text-4xl">What we haul</h2>
@@ -157,32 +147,6 @@ const carouselLoop = [...carousel, ...carousel];
         </div>
         <a href="/services" class={cn(buttonVariants(), "h-10 px-4")}>All services</a>
       </div>
-    </div>
-
-    <div class="haul-marquee pb-10 md:pb-12" aria-hidden="true">
-      <div class="marquee">
-        <div class="marquee-track haul-marquee__track">
-          {
-            carouselLoop.map((item) => (
-              <figure class="haul-marquee__item">
-                <img
-                  src={item.src}
-                  alt=""
-                  width="400"
-                  height="250"
-                  loading="lazy"
-                  decoding="async"
-                  class="haul-marquee__img"
-                />
-                <figcaption class="haul-marquee__cap">{item.label}</figcaption>
-              </figure>
-            ))
-          }
-        </div>
-      </div>
-    </div>
-
-    <div class="mx-auto max-w-6xl px-4 pb-16 md:pb-20">
       <ServiceGrid onDark={false} />
     </div>
   </section>
@@ -211,59 +175,6 @@ const carouselLoop = [...carousel, ...carousel];
   </section>
 
   <style>
-    .haul-marquee .marquee {
-      mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-      -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-    }
-    .haul-marquee__track {
-      gap: 1rem;
-      animation-duration: 48s;
-      padding-block: 0.25rem;
-    }
-    .haul-marquee__item {
-      margin: 0;
-      flex: none;
-      width: 13rem;
-    }
-    @media (min-width: 768px) {
-      .haul-marquee__item {
-        width: 16.5rem;
-      }
-      .haul-marquee__track {
-        gap: 1.25rem;
-      }
-    }
-    .haul-marquee__img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      border-radius: 0.85rem;
-      background: #e7efeb;
-    }
-    .haul-marquee__cap {
-      margin-top: 0.55rem;
-      font-size: 0.8125rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      color: #57534e;
-      text-align: center;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .haul-marquee .marquee-track {
-        animation: none;
-        flex-wrap: wrap;
-        width: 100%;
-        justify-content: center;
-        max-width: 72rem;
-        margin-inline: auto;
-        padding-inline: 1rem;
-      }
-      .haul-marquee .marquee-track .haul-marquee__item:nth-child(n + 8) {
-        display: none;
-      }
-    }
-
     .reveal-ready .how-steps[data-reveal] {
       opacity: 1;
       transform: none;
