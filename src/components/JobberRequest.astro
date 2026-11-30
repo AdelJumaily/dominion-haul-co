@@ -1,0 +1,263 @@
+---
+/**
+ * Jobber work-request embed — framed to match the site.
+ * Submissions land in Jobber. Confirmation UI is enhanced outside the iframe.
+ */
+import { site, phoneHref, smsHref } from '../config/site';
+
+interface Props {
+  /** Show the side rail with call/text. */
+  showAside?: boolean;
+  /** Compact layout (form only). */
+  compact?: boolean;
+}
+const { showAside = true, compact = false } = Astro.props;
+const { jobber } = site;
+const mountId = jobber.clientHubId;
+---
+
+<div class:list={['jobber', compact && 'jobber--compact']} data-jobber-root>
+  {
+    showAside && (
+      <aside class="jobber-aside">
+        <h3 class="jobber-aside__title">Prefer to talk?</h3>
+        <p class="jobber-aside__body">
+          Call or text a photo and we’ll give you a price. Same day during business hours.
+        </p>
+        <a href={phoneHref} class="jobber-aside__phone">{site.phone.display}</a>
+        <a href={smsHref} class="jobber-aside__link">Text a photo</a>
+        <p class="jobber-aside__hours">{site.hoursLabel}</p>
+      </aside>
+    )
+  }
+
+  <div class="jobber-panel">
+    <div class="jobber-frame">
+      <div id={mountId} class="jobber-mount"></div>
+    </div>
+
+    <div class="jobber-confirm" data-jobber-confirm hidden>
+      <div class="jobber-confirm__copy">
+        <p class="jobber-confirm__title">Got it — thanks</p>
+        <p class="jobber-confirm__body">
+          We’ll reply with a price the same day during business hours. If you need us sooner, call or text.
+        </p>
+        <div class="jobber-confirm__actions">
+          <a href={phoneHref} class="jobber-confirm__btn">Call {site.phone.display}</a>
+          <a href={smsHref} class="jobber-confirm__link">Text a photo</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<link rel="stylesheet" href={jobber.cssUrl} media="screen" />
+<Fragment
+  set:html={`<script src="${jobber.scriptUrl}" clienthub_id="${jobber.clientHubId}" form_url="${jobber.formUrl}"></script>`}
+/>
+
+<script>
+  function wireJobberConfirm(root) {
+    const mount = root.querySelector('.jobber-mount');
+    const confirm = root.querySelector('[data-jobber-confirm]');
+    if (!mount || !confirm) return;
+
+    const showConfirm = () => {
+      confirm.hidden = false;
+      confirm.removeAttribute('hidden');
+      confirm.classList.add('is-in');
+      confirm.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    };
+
+    const watchIframe = (iframe) => {
+      if (iframe.dataset.dhWatch === '1') return;
+      iframe.dataset.dhWatch = '1';
+      iframe.addEventListener('load', () => {
+        if (iframe.dataset.dhLoaded === '1') showConfirm();
+        iframe.dataset.dhLoaded = '1';
+      });
+    };
+
+    const mo = new MutationObserver(() => {
+      const iframe = mount.querySelector('iframe');
+      if (iframe) watchIframe(iframe);
+    });
+    mo.observe(mount, { childList: true, subtree: true });
+
+    const existing = mount.querySelector('iframe');
+    if (existing) watchIframe(existing);
+
+    window.addEventListener('message', (event) => {
+      const data = event.data;
+      const text = typeof data === 'string' ? data : JSON.stringify(data ?? '');
+      if (/thank|success|submitted|complete|request.?received/i.test(text)) {
+        showConfirm();
+      }
+    });
+  }
+
+  document.querySelectorAll('[data-jobber-root]').forEach(wireJobberConfirm);
+</script>
+
+<style>
+  .jobber {
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 1024px) {
+    .jobber:not(.jobber--compact) {
+      grid-template-columns: minmax(14rem, 0.75fr) minmax(0, 1.45fr);
+      gap: 3rem;
+      align-items: start;
+    }
+  }
+
+  .jobber-aside {
+    padding-top: 0.25rem;
+  }
+  .jobber-aside__title {
+    margin: 0;
+    font-family: var(--font-heading), Archivo, sans-serif;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #1c1917;
+  }
+  .jobber-aside__body {
+    margin: 0.75rem 0 0;
+    max-width: 28ch;
+    font-size: 0.975rem;
+    line-height: 1.55;
+    color: #57534e;
+  }
+  .jobber-aside__phone {
+    display: inline-block;
+    margin-top: 1.25rem;
+    font-family: var(--font-heading), Archivo, sans-serif;
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #074b39;
+    text-decoration: none;
+  }
+  .jobber-aside__phone:hover {
+    text-decoration: underline;
+  }
+  .jobber-aside__link {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #44403c;
+    text-decoration: none;
+  }
+  .jobber-aside__link:hover {
+    color: #074b39;
+    text-decoration: underline;
+  }
+  .jobber-aside__hours {
+    margin: 1.25rem 0 0;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: #78716c;
+  }
+
+  .jobber-panel {
+    border-radius: 1rem;
+    border: 1px solid #e7e5e4;
+    background: #fff;
+    overflow: hidden;
+  }
+
+  .jobber-frame {
+    padding: 0.75rem 0.5rem 1rem;
+  }
+  @media (min-width: 640px) {
+    .jobber-frame {
+      padding: 1rem 1.25rem 1.25rem;
+    }
+  }
+  .jobber-mount {
+    min-height: 28rem;
+  }
+  .jobber-mount :global(iframe) {
+    width: 100% !important;
+    max-width: 100%;
+    border: 0;
+    border-radius: 0.75rem;
+    background: #fff;
+  }
+
+  .jobber-confirm {
+    display: none;
+    margin: 0 1rem 1.25rem;
+    padding: 1.25rem 0 0;
+    border-top: 1px solid #e7e5e4;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 240ms ease, transform 240ms ease;
+  }
+  @media (min-width: 640px) {
+    .jobber-confirm {
+      margin: 0 1.5rem 1.5rem;
+    }
+  }
+  .jobber-confirm:not([hidden]) {
+    display: block;
+  }
+  .jobber-confirm.is-in {
+    opacity: 1;
+    transform: none;
+  }
+  .jobber-confirm__title {
+    margin: 0;
+    font-family: var(--font-heading), Archivo, sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #1c1917;
+  }
+  .jobber-confirm__body {
+    margin: 0.4rem 0 0;
+    max-width: 48ch;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: #57534e;
+  }
+  .jobber-confirm__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    align-items: center;
+    margin-top: 1rem;
+  }
+  .jobber-confirm__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5rem;
+    padding: 0 1rem;
+    border-radius: 0.5rem;
+    background: #074b39;
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .jobber-confirm__btn:hover {
+    background: #04291f;
+  }
+  .jobber-confirm__link {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #074b39;
+    text-decoration: none;
+  }
+  .jobber-confirm__link:hover {
+    text-decoration: underline;
+  }
+
+  .jobber--compact .jobber-aside {
+    display: none;
+  }
+</style>

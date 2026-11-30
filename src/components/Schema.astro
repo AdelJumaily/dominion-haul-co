@@ -25,6 +25,13 @@ interface Crumb {
   url: string;
 }
 
+interface ListItem {
+  name: string;
+  url: string;
+  description?: string;
+  image?: string;
+}
+
 interface Props {
   type?: 'WebPage' | 'Service' | 'AboutPage' | 'ContactPage' | 'CollectionPage';
   title: string;
@@ -35,6 +42,8 @@ interface Props {
   service?: { name: string; description: string };
   areaServed?: { name: string; lat: number; lng: number };
   image?: string;
+  /** ItemList for collection indexes (services, locations). */
+  itemList?: ListItem[];
 }
 
 const {
@@ -47,6 +56,7 @@ const {
   service,
   areaServed,
   image,
+  itemList = [],
 } = Astro.props;
 
 const origin = Astro.site?.origin ?? 'https://dominionhaul.com';
@@ -210,6 +220,36 @@ if (service) {
       availability: 'https://schema.org/InStock',
     },
   });
+}
+
+if (itemList.length) {
+  const listId = `${abs(url)}#itemlist`;
+  graph.push({
+    '@type': 'ItemList',
+    '@id': listId,
+    name: title,
+    numberOfItems: itemList.length,
+    itemListElement: itemList.map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: item.name,
+      url: abs(item.url),
+      item: {
+        '@type': 'Service',
+        '@id': `${abs(item.url)}#service`,
+        name: item.name,
+        description: item.description,
+        url: abs(item.url),
+        provider: { '@id': BIZ },
+        ...(item.image ? { image: abs(item.image) } : {}),
+      },
+    })),
+  });
+
+  const pageNode = graph.find((n) => n['@id'] === pageId);
+  if (pageNode) {
+    pageNode.mainEntity = { '@id': listId };
+  }
 }
 
 if (faq.length) {

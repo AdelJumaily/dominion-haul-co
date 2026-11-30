@@ -81,6 +81,18 @@ export const site = {
     FACEBOOK_URL: null as string | null,
     YELP_URL: null as string | null,
   },
+
+  /**
+   * Jobber Client Hub work-request embed.
+   * Settings → Requests and Bookings → Share links → Copy code
+   */
+  jobber: {
+    clientHubId: '4b522f39-28bd-4682-8689-e3ce222455b0-5342032',
+    formUrl:
+      'https://clienthub.getjobber.com/client_hubs/4b522f39-28bd-4682-8689-e3ce222455b0/public/work_request/embedded_work_request_form?form_id=5342032',
+    cssUrl: 'https://d3ey4dbjkt2f6s.cloudfront.net/assets/external/work_request_embed.css',
+    scriptUrl: 'https://d3ey4dbjkt2f6s.cloudfront.net/assets/static_link/work_request_embed_snippet.js',
+  },
 } as const;
 
 export const phoneHref = `tel:${site.phone.e164}`;

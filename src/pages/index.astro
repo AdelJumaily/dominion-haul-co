@@ -1,41 +1,33 @@
 ---
 import Base from '../layouts/Base.astro';
 import ServiceGrid from '../components/ServiceGrid.astro';
-import QuoteForm from '../components/QuoteForm.astro';
+import JobberRequest from '../components/JobberRequest.astro';
 import FAQ from '../components/FAQ.astro';
-import { site, phoneHref, smsHref, images } from '../config/site';
+import { site, phoneHref, images } from '../config/site';
 import { tiers, heavyMaterial, priceRule } from '../config/pricing';
 import { getCollection } from 'astro:content';
 import { buttonVariants } from '../components/ui/button';
 import { cn } from 'cn';
-import { Badge } from '../components/ui/badge';
-import { Card, CardContent, CardHeader } from '../components/ui/card';
 
 const locations = await getCollection('locations');
 
 const countyOrder = ['fairfax-county', 'loudoun-county', 'prince-william-county', 'arlington-county'];
-const areaGroups = countyOrder
+const counties = countyOrder
   .map((id) => locations.find((l) => l.id === id))
-  .filter((c): c is NonNullable<typeof c> => Boolean(c))
-  .map((county) => ({
-    county,
-    cities: locations
-      .filter((l) => l.data.kind === 'city' && l.data.county === county.id)
-      .sort((a, b) => a.data.title.localeCompare(b.data.title)),
-  }));
+  .filter((c): c is NonNullable<typeof c> => Boolean(c));
 
 const steps = [
   {
     t: 'Send a photo or call',
-    d: `Text a picture of what's going to ${site.phone.display}, or call and describe it. We'll give you a price.`,
+    d: `Text a picture to ${site.phone.display}, or call. We'll give you a price.`,
   },
   {
-    t: 'We confirm the price on site',
-    d: 'When we show up, you get the final number before we lift anything. If the pile is smaller than it looked, the price comes down.',
+    t: 'Confirm on site',
+    d: 'Final number before we lift anything. If the pile is smaller, the price comes down.',
   },
   {
-    t: 'We haul it and sweep up',
-    d: 'We carry it out from wherever it is, load the truck, and leave the space swept.',
+    t: 'We haul and sweep',
+    d: 'We carry it out, load the truck, and leave the space swept.',
   },
 ];
 
@@ -77,94 +69,140 @@ const homeFaq = [
   },
 ];
 
-const hero = images.garageRenovation;
+/** Portrait frame — ready to swap for a team photo later. */
+const hero = images.truckLoad;
+const featuredTier = tiers.find((t) => t.popular) ?? tiers[1];
+const otherTiers = tiers.filter((t) => t.id !== featuredTier.id);
+
+const carousel = [
+  { src: '/images/services/household.webp', label: 'Household junk' },
+  { src: '/images/services/furniture.webp', label: 'Furniture' },
+  { src: '/images/services/appliances.webp', label: 'Appliances' },
+  { src: '/images/services/garage.webp', label: 'Garage cleanouts' },
+  { src: '/images/services/estate.webp', label: 'Estate cleanouts' },
+  { src: '/images/services/yard.webp', label: 'Yard waste' },
+  { src: '/images/services/remodel.webp', label: 'Remodel debris' },
+];
+const carouselLoop = [...carousel, ...carousel];
 ---
 
 <Base
   title="Junk Removal in Northern Virginia | Dominion Haul"
   description="Junk removal out of Chantilly VA. Furniture, appliances, cleanouts and remodel debris across Fairfax, Loudoun, Prince William and Arlington. Call or text 571-477-7222."
+  ogImage={hero.src}
   schema={{ type: 'WebPage', faq: homeFaq }}
 >
   <section class="bg-[#f4f7f5]">
-    <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 md:grid-cols-2 md:py-20">
-      <div>
-        <p class="mb-4 inline-flex items-center gap-2 text-sm font-semibold text-brand">
-          <span class="inline-block h-2 w-2 rounded-full bg-brand"></span>
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-12 md:gap-12 md:py-20">
+      <div class="md:col-span-6 lg:col-span-6">
+        <p class="mb-4 text-sm leading-relaxed text-stone-600">
           Chantilly, VA · Fairfax, Loudoun, Prince William, Arlington
         </p>
         <h1 class="font-heading text-5xl font-extrabold leading-[0.95] tracking-tight text-stone-900 md:text-6xl">
           Got junk? We'll take it away.
         </h1>
-        <p class="mt-5 max-w-md text-lg leading-relaxed text-stone-600">
+        <p class="mt-5 max-w-[65ch] text-lg leading-relaxed text-stone-600">
           Furniture, appliances, cleanouts and remodel debris. You point at what's going. We carry it out, and we confirm the price before we load.
         </p>
         <div class="mt-8 flex flex-wrap gap-3">
-          <a href={phoneHref} data-track="call-hero" class={cn(buttonVariants(), "h-12 px-6 text-base")}>Call {site.phone.display}</a>
-          <a href="#quote" class={cn(buttonVariants({ variant: "outline" }), "h-12 border-stone-300 bg-white px-6 text-base")}>Get a price</a>
+          <a href={phoneHref} data-track="call-hero" class={cn(buttonVariants(), "h-11 px-5 text-base")}>Call {site.phone.display}</a>
+          <a href="#quote" class={cn(buttonVariants({ variant: "outline" }), "h-11 border-stone-300 bg-white px-5 text-base")}>Get a price</a>
         </div>
       </div>
-      <div class="overflow-hidden rounded-2xl shadow-xl">
-        <img
-          src={hero.src}
-          alt={hero.alt}
-          width={hero.width}
-          height={hero.height}
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-          class="aspect-[4/3] w-full object-cover"
-        />
+      <div class="md:col-span-6 lg:col-span-6">
+        <figure class="relative">
+          <div class="absolute -inset-3 rounded-2xl bg-brand/5 md:-inset-4" aria-hidden="true"></div>
+          <div class="relative overflow-hidden rounded-xl ring-1 ring-stone-200">
+            <img
+              src={hero.src}
+              alt="Dominion Haul junk removal truck loaded with household furniture and debris in Northern Virginia"
+              width={hero.width}
+              height={hero.height}
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              sizes="(max-width: 768px) 100vw, 45vw"
+              class="aspect-[4/5] w-full object-cover object-center"
+            />
+          </div>
+          <figcaption class="relative mt-3 text-sm text-stone-500">
+            Junk removal out of Chantilly — same prices across Northern Virginia
+          </figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
   <section class="border-y border-stone-200 bg-white">
-    <ul class="mx-auto grid max-w-7xl list-none gap-4 p-4 sm:grid-cols-2 lg:grid-cols-4 lg:py-8">
+    <ul class="mx-auto grid max-w-6xl list-none gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
       {
         points.map((p) => (
           <li>
-            <Card className="h-full border-0 shadow-none ring-0">
-              <CardHeader>
-                <h2 class="font-heading text-lg font-extrabold text-stone-900">{p.t}</h2>
-                <p class="text-sm leading-relaxed text-stone-600">{p.d}</p>
-              </CardHeader>
-            </Card>
+            <h2 class="font-heading text-lg font-extrabold tracking-tight text-stone-900">{p.t}</h2>
+            <p class="mt-2 text-sm leading-relaxed text-stone-600">{p.d}</p>
           </li>
         ))
       }
     </ul>
   </section>
 
-  <section class="bg-brand text-white">
-    <div class="mx-auto max-w-7xl px-4 py-16">
-      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p class="text-sm font-semibold text-white/70">What we haul</p>
-          <h2 class="mt-1 font-heading text-3xl font-extrabold tracking-tight text-white md:text-4xl">Complete junk removal</h2>
+  <section class="bg-[#f4f7f5]">
+    <div class="mx-auto max-w-6xl px-4 pt-16 md:pt-20">
+      <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+        <div class="max-w-xl">
+          <h2 class="font-heading text-3xl font-extrabold tracking-tight text-stone-900 md:text-4xl">What we haul</h2>
+          <p class="mt-3 text-base leading-relaxed text-stone-600 md:text-lg">
+            Furniture, appliances, cleanouts, yard waste, and remodel debris — carried out and gone the same visit.
+          </p>
         </div>
-        <a href="/services" class={cn(buttonVariants(), "h-10 bg-white px-4 text-brand hover:bg-white/90")}>View all services</a>
+        <a href="/services" class={cn(buttonVariants(), "h-10 px-4")}>All services</a>
       </div>
-      <ServiceGrid />
+    </div>
+
+    <div class="haul-marquee pb-10 md:pb-12" aria-hidden="true">
+      <div class="marquee">
+        <div class="marquee-track haul-marquee__track">
+          {
+            carouselLoop.map((item) => (
+              <figure class="haul-marquee__item">
+                <img
+                  src={item.src}
+                  alt=""
+                  width="400"
+                  height="250"
+                  loading="lazy"
+                  decoding="async"
+                  class="haul-marquee__img"
+                />
+                <figcaption class="haul-marquee__cap">{item.label}</figcaption>
+              </figure>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="mx-auto max-w-6xl px-4 pb-16 md:pb-20">
+      <ServiceGrid onDark={false} />
     </div>
   </section>
 
   <section class="bg-white">
-    <div class="mx-auto max-w-7xl px-4 py-16">
-      <p class="text-sm font-semibold text-brand">How it works</p>
-      <h2 class="mt-1 font-heading text-3xl font-extrabold tracking-tight text-stone-900 md:text-4xl">Simple junk removal process</h2>
-      <ol class="mt-8 grid list-none gap-4 p-0 md:grid-cols-3">
+    <div class="mx-auto max-w-6xl px-4 py-16 md:py-20">
+      <div class="max-w-xl md:mx-auto md:text-center">
+        <h2 class="font-heading text-3xl font-extrabold tracking-tight text-stone-900 md:text-4xl">How it works</h2>
+        <p class="mt-3 text-stone-600">Three steps. Price before we load.</p>
+      </div>
+
+      <ol class="how-steps mt-12 list-none p-0 md:mt-16" data-reveal>
         {
           steps.map((s, i) => (
-            <li>
-              <Card className="h-full">
-                <CardHeader>
-                  <Badge className="mb-2 h-7 w-7 rounded-full p-0">{i + 1}</Badge>
-                  <h3 class="font-heading text-xl font-extrabold text-stone-900">{s.t}</h3>
-                </CardHeader>
-                <CardContent>
-                  <p class="text-sm leading-relaxed text-stone-600">{s.d}</p>
-                </CardContent>
-              </Card>
+            <li class="how-steps__item" style={`--i: ${i}`}>
+              <div class="how-steps__mark" aria-hidden="true">
+                <span class="how-steps__num">{String(i + 1).padStart(2, '0')}</span>
+              </div>
+              <h3 class="how-steps__title">{s.t}</h3>
+              <p class="how-steps__body">{s.d}</p>
             </li>
           ))
         }
@@ -172,112 +210,269 @@ const hero = images.garageRenovation;
     </div>
   </section>
 
-  <section class="bg-[#f4f7f5]">
-    <div class="mx-auto max-w-7xl px-4 py-16">
-      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+  <style>
+    .haul-marquee .marquee {
+      mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    }
+    .haul-marquee__track {
+      gap: 1rem;
+      animation-duration: 48s;
+      padding-block: 0.25rem;
+    }
+    .haul-marquee__item {
+      margin: 0;
+      flex: none;
+      width: 13rem;
+    }
+    @media (min-width: 768px) {
+      .haul-marquee__item {
+        width: 16.5rem;
+      }
+      .haul-marquee__track {
+        gap: 1.25rem;
+      }
+    }
+    .haul-marquee__img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 0.85rem;
+      background: #e7efeb;
+    }
+    .haul-marquee__cap {
+      margin-top: 0.55rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: #57534e;
+      text-align: center;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .haul-marquee .marquee-track {
+        animation: none;
+        flex-wrap: wrap;
+        width: 100%;
+        justify-content: center;
+        max-width: 72rem;
+        margin-inline: auto;
+        padding-inline: 1rem;
+      }
+      .haul-marquee .marquee-track .haul-marquee__item:nth-child(n + 8) {
+        display: none;
+      }
+    }
+
+    .reveal-ready .how-steps[data-reveal] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .how-steps {
+      display: grid;
+      gap: 2.5rem;
+    }
+    @media (min-width: 768px) {
+      .how-steps {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2.5rem;
+        position: relative;
+      }
+      .how-steps::before {
+        content: '';
+        position: absolute;
+        top: 1.25rem;
+        left: 16.666%;
+        right: 16.666%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #074b39 8%, #074b39 92%, transparent);
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 850ms cubic-bezier(0.22, 0.61, 0.36, 1);
+        z-index: 0;
+      }
+      .is-in.how-steps::before,
+      html:not(.reveal-ready) .how-steps::before {
+        transform: scaleX(1);
+      }
+    }
+
+    .how-steps__item {
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      transform: translateY(8px);
+      transition:
+        opacity 500ms cubic-bezier(0.22, 0.61, 0.36, 1),
+        transform 500ms cubic-bezier(0.22, 0.61, 0.36, 1);
+      transition-delay: calc(var(--i, 0) * 110ms + 200ms);
+    }
+    .is-in .how-steps__item,
+    html:not(.reveal-ready) .how-steps__item {
+      opacity: 1;
+      transform: none;
+    }
+
+    .how-steps__mark {
+      display: grid;
+      place-items: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      margin-bottom: 1.25rem;
+      border-radius: 999px;
+      background: #074b39;
+      color: #fff;
+      box-shadow: 0 0 0 6px #fff;
+    }
+    .how-steps__num {
+      font-family: var(--font-heading), Archivo, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+    }
+    .how-steps__title {
+      margin: 0;
+      font-family: var(--font-heading), Archivo, sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #1c1917;
+    }
+    .how-steps__body {
+      margin: 0.55rem 0 0;
+      max-width: 30ch;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: #57534e;
+    }
+    @media (min-width: 768px) {
+      .how-steps__title,
+      .how-steps__body {
+        text-align: center;
+      }
+      .how-steps__mark {
+        margin-inline: auto;
+      }
+      .how-steps__body {
+        margin-inline: auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .how-steps::before,
+      .how-steps__item {
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+    }
+  </style>
+
+  {/* Pricing — featured panel + supporting tiers */}
+  <section class="border-t border-stone-200 bg-[#f4f7f5]">
+    <div class="mx-auto max-w-6xl px-4 py-16 md:py-20">
+      <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p class="text-sm font-semibold text-brand">Published prices</p>
-          <h2 class="mt-1 font-heading text-3xl font-extrabold tracking-tight text-stone-900 md:text-4xl">What it costs</h2>
+          <h2 class="font-heading text-3xl font-extrabold tracking-tight text-stone-900 md:text-4xl">What it costs</h2>
+          <p class="mt-2 max-w-[65ch] text-stone-600">Priced by how much space it takes in the truck.</p>
         </div>
         <a href="/pricing" class="text-sm font-semibold text-brand hover:underline">Full pricing</a>
       </div>
-      <ul class="grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-4">
-        {
-          tiers.map((t) => (
-            <li>
-              <Card className="h-full">
-                <CardHeader>
-                  {t.popular && <Badge variant="secondary" className="mb-2 w-fit">Most booked</Badge>}
-                  <p class="text-sm font-medium text-stone-500">{t.name}</p>
-                  <p class="font-heading text-3xl font-extrabold tracking-tight text-brand">{t.price}</p>
-                </CardHeader>
-                <CardContent>
-                  <p class="text-sm leading-relaxed text-stone-600">{t.covers}</p>
-                </CardContent>
-              </Card>
-            </li>
-          ))
-        }
-      </ul>
-      <p class="mt-6 max-w-3xl text-sm leading-relaxed text-stone-600">
+
+      <div class="mt-10 grid gap-4 lg:grid-cols-12">
+        <div class="flex flex-col justify-between rounded-2xl border border-stone-200 bg-white p-7 md:p-9 lg:col-span-5">
+          <div>
+            <p class="text-sm font-medium text-brand">Most booked</p>
+            <h3 class="mt-2 font-heading text-2xl font-extrabold tracking-tight text-stone-900 md:text-3xl">{featuredTier.name}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-stone-600">{featuredTier.covers}</p>
+          </div>
+          <div class="mt-8">
+            <p class="font-heading text-4xl font-extrabold tracking-tight text-stone-900 md:text-5xl">{featuredTier.price}</p>
+            <a href="/contact" class={cn(buttonVariants(), 'mt-6 h-11 w-full sm:w-auto')}>
+              Get a quote
+            </a>
+          </div>
+        </div>
+        <ul class="grid list-none gap-3 p-0 sm:grid-cols-3 lg:col-span-7 lg:grid-cols-1">
+          {
+            otherTiers.map((t) => (
+              <li class="flex flex-col justify-between rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 lg:flex-row lg:items-center lg:gap-6">
+                <div class="min-w-0">
+                  <p class="font-heading text-lg font-extrabold tracking-tight text-stone-900">{t.name}</p>
+                  <p class="mt-1 text-sm leading-relaxed text-stone-500">{t.covers}</p>
+                </div>
+                <p class="mt-3 shrink-0 font-heading text-2xl font-extrabold tracking-tight text-stone-900 lg:mt-0 lg:text-right">
+                  {t.price}
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <p class="mt-6 max-w-[65ch] text-sm leading-relaxed text-stone-500">
         {heavyMaterial.note} {priceRule}
       </p>
     </div>
   </section>
 
-  <section class="bg-brand text-white">
-    <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 md:grid-cols-2">
-      <div class="overflow-hidden rounded-2xl">
+  {/* Areas — photo + county tiles */}
+  <section class="bg-white">
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2 md:gap-14 md:py-20">
+      <div class="overflow-hidden rounded-2xl ring-1 ring-stone-200">
         <img
           src={images.constructionYard.src}
           alt={images.constructionYard.alt}
           width={images.constructionYard.width}
           height={images.constructionYard.height}
           loading="lazy"
+          decoding="async"
           class="aspect-[4/3] w-full object-cover"
         />
       </div>
       <div>
-        <p class="text-sm font-semibold text-white/70">About us</p>
-        <h2 class="mt-1 font-heading text-3xl font-extrabold tracking-tight text-white md:text-4xl">Your local junk removal crew</h2>
-        <p class="mt-4 max-w-md text-lg leading-relaxed text-white/80">
-          Dominion Haul started this year. One truck, out of Chantilly. We don't have a wall of reviews yet, so we're earning them one job at a time. Straight prices, and we care what your place looks like when we pull away.
+        <h2 class="font-heading text-3xl font-extrabold tracking-tight text-stone-900 md:text-4xl">Where we work</h2>
+        <p class="mt-3 max-w-[65ch] text-lg leading-relaxed text-stone-600">
+          Out of Chantilly across four counties. Same price list everywhere — no distance fee.
         </p>
-        <a href="/about" class={cn(buttonVariants(), "mt-6 h-11 bg-white px-5 text-brand hover:bg-white/90")}>Learn more about us</a>
+        <ul class="mt-8 grid list-none grid-cols-2 gap-3 p-0">
+          {
+            counties.map((county) => (
+              <li>
+                <a
+                  href={`/locations/${county.id}`}
+                  class="flex h-full items-center rounded-xl border border-stone-200 bg-white px-4 py-4 font-heading text-base font-extrabold tracking-tight text-stone-900 transition hover:border-brand/30 hover:bg-[#eef5f1] hover:text-brand"
+                >
+                  {county.data.title.replace(' County', '')}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          <a href="/locations" class="font-semibold text-brand hover:underline">All towns</a>
+          <a href="/about" class="font-semibold text-stone-700 hover:text-brand hover:underline">About us</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="bg-white">
-    <div class="mx-auto max-w-7xl px-4 py-16">
-      <p class="text-sm font-semibold text-brand">Where we work</p>
-      <h2 class="mt-1 font-heading text-3xl font-extrabold tracking-tight text-stone-900 md:text-4xl">Service area</h2>
-      <p class="mt-3 max-w-xl text-stone-600">Four counties. Same price in every one of them.</p>
-      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {
-          areaGroups.map(({ county }) => (
-            <a href={`/locations/${county.id}`} class="group block">
-              <Card className="h-full transition group-hover:-translate-y-0.5 group-hover:shadow-md">
-                <CardHeader>
-                  <h3 class="font-heading text-lg font-extrabold text-stone-900 group-hover:text-brand">
-                    {county.data.title}
-                  </h3>
-                  <p class="text-sm text-stone-500">View towns</p>
-                </CardHeader>
-              </Card>
-            </a>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="bg-[#f4f7f5]">
-    <div class="mx-auto max-w-7xl px-4 py-16">
+  <section class="border-t border-stone-200 bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-16">
       <FAQ items={homeFaq} title="Common questions" openFirst />
     </div>
   </section>
 
-  <section class="bg-white" id="quote">
-    <div class="mx-auto grid max-w-7xl items-start gap-10 px-4 py-16 md:grid-cols-[0.8fr_1.2fr]">
-      <div>
-        <p class="text-sm font-semibold text-brand">Free, no obligation</p>
-        <h2 class="mt-1 font-heading text-3xl font-extrabold tracking-tight text-stone-900 md:text-4xl">Get a price</h2>
-        <p class="mt-4 text-lg leading-relaxed text-stone-600">
-          Send the details and a photo or two. We'll come back with a number.
+  <section class="border-t border-stone-200 bg-[#f4f7f5]" id="quote">
+    <div class="mx-auto max-w-6xl px-4 py-16 md:py-20">
+      <div class="mb-10 max-w-2xl">
+        <h2 class="font-heading text-3xl font-extrabold tracking-tight text-stone-900 md:text-4xl">Get a price</h2>
+        <p class="mt-3 text-lg leading-relaxed text-stone-600">
+          Request online, or call {site.phone.display}. No obligation.
         </p>
-        <div class="mt-6 grid gap-2">
-          <a href={phoneHref} class="font-heading text-3xl font-extrabold text-brand hover:underline">{site.phone.display}</a>
-          <a href={smsHref} class="text-sm font-semibold text-stone-800 hover:text-brand hover:underline">Or text us a photo</a>
-          <a href={`mailto:${site.email}`} class="text-sm text-stone-600 hover:text-brand hover:underline">{site.email}</a>
-          <p class="text-sm text-stone-500">{site.hoursLabel}</p>
-        </div>
       </div>
-      <Card className="p-2">
-        <CardContent className="pt-4">
-          <QuoteForm id="quote-home" />
-        </CardContent>
-      </Card>
+      <JobberRequest />
     </div>
   </section>
 </Base>

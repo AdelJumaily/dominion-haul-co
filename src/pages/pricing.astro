@@ -50,37 +50,30 @@ const faq = [
   <Breadcrumbs crumbs={crumbs} />
 
   <section class="bg-brand text-white">
-    <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 lg:grid-cols-2">
+    <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 lg:grid-cols-2">
       <div>
         <h1 class="font-heading text-4xl font-extrabold tracking-tight text-white md:text-5xl">
           What it costs
         </h1>
-        <p class="mt-4 max-w-md text-lg text-white/70">
+        <p class="mt-4 max-w-[65ch] text-lg leading-relaxed text-white/75">
           Priced by how much space it takes in the truck.
         </p>
-        <ul class="mt-8 divide-y divide-white/10">
+        <ul class="mt-8 divide-y divide-white/15">
           {
             points.map((p) => (
-              <li class="flex gap-4 py-4">
-                <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/30 bg-white/15 backdrop-blur-md">
-                  <svg class="h-4 w-4 text-[#7dcea0]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                    <path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-7.5 7.5a1 1 0 0 1-1.4 0L3.3 9.7a1 1 0 1 1 1.4-1.4l3.8 3.8 6.8-6.8a1 1 0 0 1 1.4 0Z" clip-rule="evenodd" />
-                  </svg>
-                </span>
-                <div>
-                  <p class="font-semibold text-white">{p.t}</p>
-                  <p class="mt-0.5 text-sm text-white/60">{p.d}</p>
-                </div>
+              <li class="py-4">
+                <p class="font-semibold text-white">{p.t}</p>
+                <p class="mt-0.5 text-sm text-white/65">{p.d}</p>
               </li>
             ))
           }
         </ul>
       </div>
 
-      <div class="rounded-2xl border border-white/35 bg-white/15 p-6 shadow-2xl backdrop-blur-xl md:p-8">
+      <div class="rounded-xl border border-white/25 bg-brand-deep p-6 md:p-8">
         <div class="flex items-end justify-between gap-4">
           <div>
-            <p class="text-sm font-semibold text-[#7dcea0]">Most booked</p>
+            <p class="text-sm font-semibold text-white/70">Most booked</p>
             <h2 class="mt-1 font-heading text-2xl font-extrabold text-white">{featured.name}</h2>
           </div>
           <p class="font-heading text-4xl font-extrabold tracking-tight text-white">{featured.price}</p>
@@ -89,14 +82,9 @@ const faq = [
         <ul class="mt-6 grid gap-3">
           {
             rest.map((t) => (
-              <li class="flex items-start gap-2 text-sm text-white/80">
-                <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#7dcea0]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                  <path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-7.5 7.5a1 1 0 0 1-1.4 0L3.3 9.7a1 1 0 1 1 1.4-1.4l3.8 3.8 6.8-6.8a1 1 0 0 1 1.4 0Z" clip-rule="evenodd" />
-                </svg>
-                <span>
-                  <span class="block text-white">{t.name}</span>
-                  <span class="text-white/60">{t.price}</span>
-                </span>
+              <li class="flex items-baseline justify-between gap-4 border-b border-white/10 pb-3 text-sm last:border-0 last:pb-0">
+                <span class="text-white">{t.name}</span>
+                <span class="font-semibold text-white/80">{t.price}</span>
               </li>
             ))
           }
@@ -106,8 +94,8 @@ const faq = [
   </section>
 
   <section class="bg-[#f4f7f5]">
-    <div class="mx-auto max-w-7xl px-4 py-16">
-      <FAQ items={faq} title="Pricing questions" eyebrow="FAQ" />
+    <div class="mx-auto max-w-6xl px-4 py-16">
+      <FAQ items={faq} title="Pricing questions" />
     </div>
   </section>
 

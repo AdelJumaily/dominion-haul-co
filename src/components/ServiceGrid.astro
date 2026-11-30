@@ -1,42 +1,151 @@
 ---
+/**
+ * Homepage "What we haul" mosaic.
+ * Uses dedicated service stills (not the job gallery) for consistent crops.
+ */
 import { services } from '../config/services';
-import { images } from '../config/site';
-import { Card, CardHeader } from './ui/card';
 
 interface Props {
   locationTitle?: string;
+  /** Dark band (homepage green). Default true for homepage. */
+  onDark?: boolean;
 }
-const { locationTitle } = Astro.props;
+const { locationTitle, onDark = true } = Astro.props;
+
+const photos: Record<string, { src: string; alt: string }> = {
+  'junk-removal': {
+    src: '/images/services/household.webp',
+    alt: 'Household junk on a driveway: trash bags, boxes, mattress, and a bookshelf',
+  },
+  'furniture-removal': {
+    src: '/images/services/furniture.webp',
+    alt: 'Sofa, dresser, and mattress staged for furniture removal',
+  },
+  'appliance-removal': {
+    src: '/images/services/appliances.webp',
+    alt: 'Refrigerator, washer, and stove ready for appliance haul-away',
+  },
+  'garage-basement-attic-cleanouts': {
+    src: '/images/services/garage.webp',
+    alt: 'Cluttered garage packed with boxes, bins, and tools',
+  },
+  'estate-cleanouts': {
+    src: '/images/services/estate.webp',
+    alt: 'Living room with stacked boxes during an estate cleanout',
+  },
+  'yard-waste-removal': {
+    src: '/images/services/yard.webp',
+    alt: 'Cut branches and yard waste bags on a lawn',
+  },
+  'construction-debris-removal': {
+    src: '/images/services/remodel.webp',
+    alt: 'Drywall and lumber debris from a remodel tear-out',
+  },
+};
+
+const shortLabel: Record<string, string> = {
+  'junk-removal': 'Household junk',
+  'furniture-removal': 'Furniture',
+  'appliance-removal': 'Appliances',
+  'garage-basement-attic-cleanouts': 'Garage and attic',
+  'estate-cleanouts': 'Estate cleanouts',
+  'yard-waste-removal': 'Yard waste',
+  'construction-debris-removal': 'Remodel debris',
+};
+
+const ordered = [...services].sort((a, b) => a.order - b.order);
+const [lead, ...rest] = ordered;
+
+const titleCls = onDark
+  ? 'text-white group-hover:text-white/90'
+  : 'text-stone-900 group-hover:text-brand';
+const bodyCls = onDark ? 'text-white/75' : 'text-stone-600';
+const overlay = onDark
+  ? 'bg-gradient-to-t from-brand-deep/95 via-brand-deep/40 to-transparent'
+  : 'bg-gradient-to-t from-stone-950/80 via-stone-950/25 to-transparent';
 ---
 
-<ul class="grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
-  {
-    services.map((s) => {
-      const photo = images[s.image];
-      return (
-        <li>
-          <a href={`/services/${s.id}`} class="group block h-full">
-            <Card className="h-full gap-0 overflow-hidden p-0 py-0 ring-stone-200 transition duration-200 group-hover:-translate-y-0.5 group-hover:shadow-lg">
-              <img
-                src={photo.src}
-                alt={photo.alt}
-                width={photo.width}
-                height={photo.height}
-                loading="lazy"
-                decoding="async"
-                class="aspect-[4/3] w-full object-cover"
-              />
-              <CardHeader className="gap-1">
-                <h3 class="font-heading text-lg font-extrabold text-stone-900 group-hover:text-brand">
-                  {s.title}
-                </h3>
-                <p class="text-sm leading-relaxed text-stone-600">{s.short}</p>
-              </CardHeader>
-            </Card>
+{
+  lead && (
+    <div class="grid gap-3 sm:gap-4 lg:grid-cols-12 lg:grid-rows-2">
+      {/* Lead tile */}
+      <a
+        href={`/services/${lead.id}`}
+        class="group relative block overflow-hidden rounded-xl lg:col-span-7 lg:row-span-2"
+      >
+        <img
+          src={photos[lead.id].src}
+          alt={photos[lead.id].alt}
+          width="1200"
+          height="900"
+          loading="lazy"
+          decoding="async"
+          class="aspect-[4/3] h-full w-full object-cover lg:aspect-auto lg:min-h-[28rem]"
+        />
+        <div class:list={['absolute inset-0', overlay]} aria-hidden="true"></div>
+        <div class="absolute inset-x-0 bottom-0 p-5 md:p-7">
+          <h3 class:list={['font-heading text-2xl font-extrabold tracking-tight md:text-3xl', titleCls]}>
+            {shortLabel[lead.id] ?? lead.title}
+          </h3>
+          <p class:list={['mt-2 max-w-md text-sm leading-relaxed md:text-base', bodyCls]}>{lead.short}</p>
+        </div>
+      </a>
+
+      {/* Side stack — first two of remaining */}
+      {
+        rest.slice(0, 2).map((s) => (
+          <a
+            href={`/services/${s.id}`}
+            class="group relative block overflow-hidden rounded-xl lg:col-span-5"
+          >
+            <img
+              src={photos[s.id].src}
+              alt={photos[s.id].alt}
+              width="1200"
+              height="900"
+              loading="lazy"
+              decoding="async"
+              class="aspect-[16/10] h-full w-full object-cover"
+            />
+            <div class:list={['absolute inset-0', overlay]} aria-hidden="true"></div>
+            <div class="absolute inset-x-0 bottom-0 p-4 md:p-5">
+              <h3 class:list={['font-heading text-lg font-extrabold tracking-tight md:text-xl', titleCls]}>
+                {shortLabel[s.id] ?? s.title}
+              </h3>
+              <p class:list={['mt-1 line-clamp-2 text-sm leading-relaxed', bodyCls]}>{s.short}</p>
+            </div>
           </a>
-        </li>
-      );
-    })
+        ))
+      }
+    </div>
+  )
+}
+
+{/* Remaining services — compact row */}
+<ul class="mt-3 grid list-none gap-3 p-0 sm:mt-4 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+  {
+    rest.slice(2).map((s) => (
+      <li>
+        <a href={`/services/${s.id}`} class="group relative block overflow-hidden rounded-xl">
+          <img
+            src={photos[s.id].src}
+            alt={photos[s.id].alt}
+            width="1200"
+            height="900"
+            loading="lazy"
+            decoding="async"
+            class="aspect-[4/3] w-full object-cover"
+          />
+          <div class:list={['absolute inset-0', overlay]} aria-hidden="true"></div>
+          <div class="absolute inset-x-0 bottom-0 p-4">
+            <h3 class:list={['font-heading text-base font-extrabold tracking-tight', titleCls]}>
+              {shortLabel[s.id] ?? s.title}
+            </h3>
+          </div>
+        </a>
+      </li>
+    ))
   }
 </ul>
+
 {locationTitle && <p class="sr-only">Services available in {locationTitle}</p>}

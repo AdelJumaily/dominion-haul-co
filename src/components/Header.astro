@@ -16,7 +16,7 @@ const counties = (await getCollection('locations'))
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="sticky top-3 z-50 px-3 md:px-4">
-  <nav class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/70 bg-white/65 px-3 py-2.5 shadow-[0_8px_32px_rgba(7,75,57,0.12)] backdrop-blur-xl md:px-5" aria-label="Primary">
+  <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 rounded-2xl border border-stone-200 bg-white px-3 py-2.5 shadow-sm md:px-5" aria-label="Primary">
     <BrandMark />
 
     <button
@@ -73,7 +73,7 @@ const counties = (await getCollection('locations'))
       </button>
       <div
         id="areas-menu"
-        class="z-50 hidden w-56 rounded-xl border border-stone-200 bg-white py-2 shadow-xl"
+        class="z-50 hidden w-56 rounded-xl border border-stone-200 bg-white py-2 shadow-sm"
       >
         <ul class="text-sm">
           {

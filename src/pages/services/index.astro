@@ -2,67 +2,62 @@
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CTABand from '../../components/CTABand.astro';
-import { Card } from '../../components/ui/card';
+import FAQ from '../../components/FAQ.astro';
 import { buttonVariants } from '../../components/ui/button';
 import { cn } from 'cn';
 import { site, phoneHref } from '../../config/site';
+import { services } from '../../config/services';
+import { tiers } from '../../config/pricing';
 
 const crumbs = [
   { name: 'Home', url: '/' },
   { name: 'Services', url: '/services' },
 ];
 
-const cards = [
-  {
-    href: '/services/junk-removal',
-    title: 'Household junk',
-    line: 'Bags, boxes, mattresses, and the spare-room pile.',
+/** Editorial photos — dedicated service stills, not the job gallery. */
+const photos: Record<string, { src: string; alt: string }> = {
+  'junk-removal': {
     src: '/images/services/household.webp',
-    alt: 'Trash bags, cardboard boxes, a mattress, and a bookshelf set out on a driveway',
+    alt: 'Household junk set out on a driveway: bags, boxes, a mattress, and a bookshelf',
   },
-  {
-    href: '/services/furniture-removal',
-    title: 'Furniture',
-    line: 'Couches, dressers, mattresses, and desks.',
+  'furniture-removal': {
     src: '/images/services/furniture.webp',
-    alt: 'A sofa, a wooden dresser, and a mattress on a concrete driveway',
+    alt: 'Sofa, wooden dresser, and mattress ready for furniture removal',
   },
-  {
-    href: '/services/appliance-removal',
-    title: 'Appliances',
-    line: 'Fridges, washers, dryers, and stoves.',
+  'appliance-removal': {
     src: '/images/services/appliances.webp',
-    alt: 'A refrigerator, a washing machine, and a stove on a driveway',
+    alt: 'Refrigerator, washing machine, and stove staged for appliance haul-away',
   },
-  {
-    href: '/services/garage-basement-attic-cleanouts',
-    title: 'Garage and attic',
-    line: 'The whole space, cleared in one visit.',
+  'garage-basement-attic-cleanouts': {
     src: '/images/services/garage.webp',
-    alt: 'An open garage packed with boxes, bins, tools, and a bicycle',
+    alt: 'Cluttered garage packed with boxes, bins, tools, and a bicycle',
   },
-  {
-    href: '/services/estate-cleanouts',
-    title: 'Estate cleanouts',
-    line: 'A family home, cleared at your pace.',
+  'estate-cleanouts': {
     src: '/images/services/estate.webp',
-    alt: 'A living room with stacked boxes, folded blankets, and a lamp',
+    alt: 'Living room with stacked boxes and household items during an estate cleanout',
   },
-  {
-    href: '/services/yard-waste-removal',
-    title: 'Yard waste',
-    line: 'Branches, brush, and bagged leaves.',
+  'yard-waste-removal': {
     src: '/images/services/yard.webp',
-    alt: 'Cut branches, brush, and paper yard bags on a lawn',
+    alt: 'Cut branches, brush, and yard bags piled on a lawn',
   },
-  {
-    href: '/services/construction-debris-removal',
-    title: 'Remodel debris',
-    line: 'Drywall, cabinets, and flooring. No dumpster.',
+  'construction-debris-removal': {
     src: '/images/services/remodel.webp',
-    alt: 'Broken drywall, wood trim, and a cabinet door piled on a driveway',
+    alt: 'Drywall, wood trim, and cabinet pieces from a remodel tear-out',
   },
-];
+};
+
+const shortLabel: Record<string, string> = {
+  'junk-removal': 'Household junk',
+  'furniture-removal': 'Furniture',
+  'appliance-removal': 'Appliances',
+  'garage-basement-attic-cleanouts': 'Garage and attic',
+  'estate-cleanouts': 'Estate cleanouts',
+  'yard-waste-removal': 'Yard waste',
+  'construction-debris-removal': 'Remodel debris',
+};
+
+const ordered = [...services].sort((a, b) => a.order - b.order);
+const [featured, ...rest] = ordered;
 
 const skip = [
   'Paint and solvents',
@@ -76,75 +71,178 @@ const skip = [
   'Safes',
   'Hot tubs',
 ];
+
+const faq = [
+  {
+    q: 'What junk removal services do you offer in Northern Virginia?',
+    a: 'Household junk, furniture, appliances, garage and attic cleanouts, estate cleanouts, yard waste, and remodel debris. We work across Fairfax, Loudoun, Prince William, and Arlington from Chantilly.',
+  },
+  {
+    q: 'How much does junk removal cost?',
+    a: `We price by truck space, not by the hour. One heavy item is ${tiers[0].price}. A few big pieces is ${tiers[1].price.toLowerCase()}. Half a truck is ${tiers[2].price.toLowerCase()}. A full truck is ${tiers[3].price.toLowerCase()}.`,
+  },
+  {
+    q: 'Do I need a dumpster?',
+    a: 'Usually no. We load into our truck and haul it away the same visit. If a long job site is better served by a container, we will say so.',
+  },
+];
+
+const itemList = ordered.map((s) => ({
+  name: s.title,
+  url: `/services/${s.id}`,
+  description: s.metaDescription,
+  image: photos[s.id]?.src,
+}));
+
+const pageTitle = 'Junk Removal Services in Northern Virginia | Dominion Haul';
+const pageDescription =
+  'Junk removal in Fairfax, Loudoun, Prince William, and Arlington: furniture, appliances, garage cleanouts, estate cleanouts, yard waste, and remodel debris. From $165. Call 571-477-7222.';
 ---
 
 <Base
-  title="Junk Removal Services | Dominion Haul, Chantilly VA"
-  description="What Dominion Haul hauls: furniture, appliances, garage and basement cleanouts, estate cleanouts, yard waste and remodel debris. One heavy item from $165. Chantilly, VA."
-  schema={{ type: 'CollectionPage', breadcrumbs: crumbs }}
+  title={pageTitle}
+  description={pageDescription}
+  ogImage={photos['junk-removal'].src}
+  schema={{
+    type: 'CollectionPage',
+    faq,
+    breadcrumbs: crumbs,
+    itemList,
+  }}
 >
   <Breadcrumbs crumbs={crumbs} />
 
+  {/* Intro */}
   <section class="bg-[#f4f7f5]">
-    <div class="mx-auto max-w-6xl px-4 py-14">
-      <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-        <div class="max-w-xl">
-          <p class="text-sm font-semibold text-brand">Services</p>
-          <h1 class="mt-2 font-heading text-4xl font-extrabold tracking-tight text-stone-900 md:text-5xl">
-            What we haul
-          </h1>
-          <p class="mt-3 text-lg leading-relaxed text-stone-600">
-            One item or a whole house. The price is set before we load.
-          </p>
+    <div class="mx-auto max-w-6xl px-4 pb-12 pt-16 md:pb-16 md:pt-20">
+      <div class="max-w-[40rem]">
+        <h1 class="font-heading text-4xl font-extrabold tracking-tight text-stone-900 md:text-5xl lg:text-[3.25rem] lg:leading-[1.05]">
+          Junk removal services across Northern Virginia
+        </h1>
+        <p class="mt-5 text-lg leading-relaxed text-stone-600">
+          From one couch to a whole garage. Dominion Haul hauls furniture, appliances, household junk, estate cleanouts, yard waste, and remodel debris out of Fairfax, Loudoun, Prince William, and Arlington — priced before we load.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={phoneHref} class={cn(buttonVariants(), 'h-11 px-5')}>Call {site.phone.display}</a>
+          <a href="/pricing" class={cn(buttonVariants({ variant: 'outline' }), 'h-11 border-stone-300 bg-white px-5')}>See prices</a>
         </div>
-        <a href={phoneHref} class={cn(buttonVariants(), 'h-11 shrink-0 px-5')}>
-          Call {site.phone.display}
-        </a>
       </div>
+    </div>
+  </section>
 
-      <ul class="mt-10 grid list-none gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {
-          cards.map((card) => (
-            <li>
-              <a href={card.href} class="group block h-full">
-                <Card className="h-full gap-0 overflow-hidden p-0 py-0 ring-stone-200 transition duration-200 group-hover:-translate-y-0.5 group-hover:shadow-lg">
-                  <img
-                    src={card.src}
-                    alt={card.alt}
-                    width="1152"
-                    height="864"
-                    loading="lazy"
-                    decoding="async"
-                    class="aspect-[4/3] w-full object-cover"
-                  />
-                  <div class="flex flex-1 flex-col gap-1 p-5">
-                    <h2 class="font-heading text-lg font-extrabold text-stone-900 group-hover:text-brand">
-                      {card.title}
-                    </h2>
-                    <p class="text-sm leading-relaxed text-stone-600">{card.line}</p>
-                  </div>
-                </Card>
+  {/* Featured service — editorial lead */}
+  {
+    featured && (
+      <section class="border-t border-stone-200 bg-white">
+        <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 lg:grid-cols-12 lg:gap-12">
+          <a href={`/services/${featured.id}`} class="group relative block overflow-hidden rounded-xl lg:col-span-7">
+            <img
+              src={photos[featured.id].src}
+              alt={photos[featured.id].alt}
+              width="1152"
+              height="864"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              class="aspect-[4/3] w-full object-cover"
+            />
+          </a>
+          <div class="lg:col-span-5">
+            <p class="text-sm text-stone-500">Most requested</p>
+            <h2 class="mt-2 font-heading text-3xl font-extrabold tracking-tight text-stone-900 md:text-4xl">
+              <a href={`/services/${featured.id}`} class="hover:text-brand">
+                {shortLabel[featured.id] ?? featured.title}
               </a>
-            </li>
-          ))
+            </h2>
+            <p class="mt-4 max-w-[65ch] text-base leading-relaxed text-stone-600 md:text-lg">
+              {featured.short}
+            </p>
+            <ul class="mt-6 grid gap-2">
+              {featured.items.slice(0, 4).map((item) => (
+                <li class="text-sm leading-relaxed text-stone-700">{item}</li>
+              ))}
+            </ul>
+            <a
+              href={`/services/${featured.id}`}
+              class="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-brand hover:underline"
+            >
+              Household junk removal
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {/* Remaining services — alternating editorial rows */}
+  <section class="bg-[#f4f7f5]" aria-label="All junk removal services">
+    <div class="mx-auto max-w-6xl px-4 py-6 md:py-10">
+      <ul class="list-none divide-y divide-stone-200">
+        {
+          rest.map((s, i) => {
+            const photo = photos[s.id];
+            const flip = i % 2 === 1;
+            return (
+              <li class="py-12 md:py-16">
+                <article class:list={['grid items-center gap-8 lg:grid-cols-12 lg:gap-12', flip && 'lg:[&>a]:order-2']}>
+                  <a href={`/services/${s.id}`} class="group relative block overflow-hidden rounded-xl lg:col-span-6">
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      width="1152"
+                      height="864"
+                      loading="lazy"
+                      decoding="async"
+                      class="aspect-[3/2] w-full object-cover"
+                    />
+                  </a>
+                  <div class="lg:col-span-6">
+                    <h2 class="font-heading text-2xl font-extrabold tracking-tight text-stone-900 md:text-3xl">
+                      <a href={`/services/${s.id}`} class="hover:text-brand">
+                        {shortLabel[s.id] ?? s.title}
+                      </a>
+                    </h2>
+                    <p class="mt-3 max-w-[65ch] text-base leading-relaxed text-stone-600">
+                      {s.short}
+                    </p>
+                    <p class="mt-5 text-sm leading-relaxed text-stone-500">
+                      {s.items.slice(0, 3).join(' · ')}
+                    </p>
+                    <a
+                      href={`/services/${s.id}`}
+                      class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand hover:underline"
+                    >
+                      {s.title}
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                </article>
+              </li>
+            );
+          })
         }
       </ul>
+    </div>
+  </section>
 
-      <div class="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white px-5 py-4 ring-1 ring-stone-200">
-        <p class="text-sm text-stone-600">
-          One heavy item from <span class="font-semibold text-stone-900">$165</span>. Heavy material is quoted by weight.
+  {/* Pricing + exclusions */}
+  <section class="border-t border-stone-200 bg-white">
+    <div class="mx-auto grid max-w-6xl gap-12 px-4 py-16 lg:grid-cols-2">
+      <div>
+        <h2 class="font-heading text-2xl font-extrabold tracking-tight text-stone-900">What it costs</h2>
+        <p class="mt-3 max-w-[65ch] leading-relaxed text-stone-600">
+          One heavy item from <span class="font-semibold text-stone-900">{tiers[0].price.split('–')[0].trim()}</span>.
+          Heavy material (concrete, dirt, brick) is quoted by weight. Same prices in every county we cover.
         </p>
-        <a href="/pricing" class="text-sm font-semibold text-brand hover:underline">See prices</a>
+        <a href="/pricing" class="mt-4 inline-block text-sm font-semibold text-brand hover:underline">Full pricing</a>
       </div>
-
-      <div class="mt-5 rounded-2xl bg-white p-6 ring-1 ring-stone-200">
-        <h2 class="font-heading text-lg font-extrabold text-stone-900">What we don't take</h2>
-        <ul class="mt-4 flex list-none flex-wrap gap-2">
-          {
-            skip.map((item) => (
-              <li class="rounded-full bg-stone-100 px-3 py-1 text-sm font-medium text-stone-700">{item}</li>
-            ))
-          }
+      <div>
+        <h2 class="font-heading text-2xl font-extrabold tracking-tight text-stone-900">What we don't take</h2>
+        <ul class="mt-4 flex list-none flex-wrap gap-x-4 gap-y-2">
+          {skip.map((item) => (
+            <li class="text-sm text-stone-700">{item}</li>
+          ))}
         </ul>
         <p class="mt-4 text-sm text-stone-500">
           Hazardous waste goes to the county drop-off. Ask and we'll point you to it.
@@ -153,5 +251,11 @@ const skip = [
     </div>
   </section>
 
-  <CTABand heading="Tell us what's going" sub="Text a photo. We'll send a price." />
+  <section class="border-t border-stone-200 bg-[#f4f7f5]">
+    <div class="mx-auto max-w-6xl px-4 py-16">
+      <FAQ items={faq} title="Services questions" />
+    </div>
+  </section>
+
+  <CTABand heading="Tell us what's going" sub="Text a photo. We'll send a price for your junk removal job." />
 </Base>
