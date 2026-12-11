@@ -234,8 +234,8 @@ is always available as a full-size button nearby and in the fixed mobile call ba
 Dark sections: add `data-band="dark"` to any `<section>`. It flips the semantic colour tokens
 wholesale; no component needs a dark variant.
 
-Type is Barlow Condensed 800 (all caps) for headings, Barlow 500–700 for nav, buttons and labels, and Source Serif 4 for body. No rounded corners anywhere — see `src/styles/industrial.css`. Fonts are, self-hosted from
-`@fontsource` in `Base.astro`. All caps are only used for short labels and the nav.
+Type is Barlow Condensed 800 (all caps) for headings, Barlow 500–700 for nav, buttons and labels, and Source Serif 4 for body. No rounded corners anywhere — see `src/styles/industrial.css`. Fonts are self-hosted from
+`@fontsource` in `Base.astro`.
 
 ## Performance notes
 
