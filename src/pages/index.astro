@@ -3,11 +3,9 @@ import Base from '../layouts/Base.astro';
 import ServiceGrid from '../components/ServiceGrid.astro';
 import JobberRequest from '../components/JobberRequest.astro';
 import FAQ from '../components/FAQ.astro';
-import { site, phoneHref, images } from '../config/site';
+import { site, phoneHref, smsHref, images } from '../config/site';
 import { tiers, heavyMaterial, priceRule } from '../config/pricing';
 import { getCollection } from 'astro:content';
-import { buttonVariants } from '../components/ui/button';
-import { cn } from 'cn';
 
 const locations = await getCollection('locations');
 
@@ -76,314 +74,549 @@ const otherTiers = tiers.filter((t) => t.id !== featuredTier.id);
 
 ---
 
+
+
 <Base
   title="Junk Removal in Northern Virginia | Dominion Haul"
   description="Junk removal out of Chantilly VA. Furniture, appliances, cleanouts and remodel debris across Fairfax, Loudoun, Prince William and Arlington. Call or text 571-477-7222."
   ogImage={hero.src}
   schema={{ type: 'WebPage', faq: homeFaq }}
 >
-  <section class="bg-[#f4f7f5]">
-    <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-12 md:gap-12 md:py-20">
-      <div class="md:col-span-6 lg:col-span-6">
-        <p class="mb-4 text-sm leading-relaxed text-stone-600">
-          Chantilly, VA · Fairfax, Loudoun, Prince William, Arlington
-        </p>
-        <h1 class="font-heading text-5xl font-extrabold leading-[0.95] tracking-tight text-stone-900 md:text-6xl">
-          Got junk? We'll take it away.
-        </h1>
-        <p class="mt-5 max-w-[65ch] text-lg leading-relaxed text-stone-600">
-          Furniture, appliances, cleanouts and remodel debris. You point at what's going. We carry it out, and we confirm the price before we load.
-        </p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href={phoneHref} data-track="call-hero" class={cn(buttonVariants(), "h-11 px-5 text-base")}>Call {site.phone.display}</a>
-          <a href="#quote" class={cn(buttonVariants({ variant: "outline" }), "h-11 border-stone-300 bg-white px-5 text-base")}>Get a price</a>
-        </div>
+  {/* ── Hero ─────────────────────────────────────────────────────────── */}
+  <section class="hero">
+    <div class="hero-photo">
+      <img
+        src={hero.src}
+        alt={hero.alt}
+        width={hero.width}
+        height={hero.height}
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+        sizes="(max-width: 1023px) 100vw, 50vw"
+      />
+    </div>
+    <div class="hero-copy">
+      <p class="kicker">Junk removal in Northern Virginia</p>
+      <h1 class="hero-title">Got junk?<br />We'll take it away.</h1>
+      <p class="hero-sub">
+        Furniture, appliances, cleanouts and remodel debris. You point at what's going. We carry it out, and we confirm the price before we load.
+      </p>
+      <div class="hero-actions">
+        <a href={phoneHref} data-track="call-hero" class="btn-ind">Call {site.phone.display}</a>
+        <a href="#quote" class="btn-ind is-outline-light">Get a price</a>
       </div>
-      <div class="md:col-span-6 lg:col-span-6">
-        <figure class="relative">
-          <div class="absolute -inset-3 rounded-2xl bg-brand/5 md:-inset-4" aria-hidden="true"></div>
-          <div class="relative overflow-hidden rounded-xl ring-1 ring-stone-200">
-            <img
-              src={hero.src}
-              alt="Dominion Haul junk removal truck loaded with household furniture and debris in Northern Virginia"
-              width={hero.width}
-              height={hero.height}
-              loading="eager"
-              fetchpriority="high"
-              decoding="async"
-              sizes="(max-width: 768px) 100vw, 45vw"
-              class="aspect-[4/5] w-full object-cover object-center"
-            />
-          </div>
-          <figcaption class="relative mt-3 text-sm text-stone-500">
-            Junk removal out of Chantilly — same prices across Northern Virginia
-          </figcaption>
-        </figure>
-      </div>
+      <p class="hero-area">Based in Chantilly. Serving Fairfax, Loudoun, Prince William and Arlington.</p>
     </div>
   </section>
 
-  <section class="border-y border-stone-200 bg-white">
-    <ul class="mx-auto grid max-w-6xl list-none gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
-      {
-        points.map((p) => (
-          <li>
-            <h2 class="font-heading text-lg font-extrabold tracking-tight text-stone-900">{p.t}</h2>
-            <p class="mt-2 text-sm leading-relaxed text-stone-600">{p.d}</p>
-          </li>
-        ))
-      }
+  {/* ── Four plain facts ─────────────────────────────────────────────── */}
+  <section class="facts">
+    <ul class="wrap facts-row">
+      {points.map((p) => (
+        <li>
+          <h2 class="fact-title">{p.t}</h2>
+          <p>{p.d}</p>
+        </li>
+      ))}
     </ul>
   </section>
 
-  <section class="bg-[#f4f7f5]">
-    <div class="mx-auto max-w-6xl px-4 py-16 md:py-20">
-      <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
-        <div class="max-w-xl">
-          <h2 class="font-heading text-3xl font-extrabold tracking-tight text-stone-900 md:text-4xl">What we haul</h2>
-          <p class="mt-3 text-base leading-relaxed text-stone-600 md:text-lg">
-            Furniture, appliances, cleanouts, yard waste, and remodel debris — carried out and gone the same visit.
-          </p>
-        </div>
-        <a href="/services" class={cn(buttonVariants(), "h-10 px-4")}>All services</a>
+  {/* ── Services ─────────────────────────────────────────────────────── */}
+  <section class="band band-concrete">
+    <div class="wrap">
+      <div class="sec-head center">
+        <p class="kicker">Services</p>
+        <h2>What we haul</h2>
+        <p>Furniture, appliances, cleanouts, yard waste and remodel debris. Carried out and gone the same visit.</p>
       </div>
-      <ServiceGrid onDark={false} />
+      <ServiceGrid />
+      <div class="center-row">
+        <a href="/services" class="btn-ind is-outline">All services</a>
+      </div>
     </div>
   </section>
 
-  <section class="bg-white">
-    <div class="mx-auto max-w-6xl px-4 py-16 md:py-20">
-      <div class="max-w-xl md:mx-auto md:text-center">
-        <h2 class="font-heading text-3xl font-extrabold tracking-tight text-stone-900 md:text-4xl">How it works</h2>
-        <p class="mt-3 text-stone-600">Three steps. Price before we load.</p>
+  {/* ── How it works ─────────────────────────────────────────────────── */}
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">How it works</p>
+        <h2>Three steps. Price before we load.</h2>
       </div>
-
-      <ol class="how-steps mt-12 list-none p-0 md:mt-16" data-reveal>
-        {
-          steps.map((s, i) => (
-            <li class="how-steps__item" style={`--i: ${i}`}>
-              <div class="how-steps__mark" aria-hidden="true">
-                <span class="how-steps__num">{String(i + 1).padStart(2, '0')}</span>
-              </div>
-              <h3 class="how-steps__title">{s.t}</h3>
-              <p class="how-steps__body">{s.d}</p>
-            </li>
-          ))
-        }
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li>
+            <span class="step-num" aria-hidden="true">{i + 1}</span>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </li>
+        ))}
       </ol>
     </div>
   </section>
 
-  <style>
-    .reveal-ready .how-steps[data-reveal] {
-      opacity: 1;
-      transform: none;
-      transition: none;
-    }
-
-    .how-steps {
-      display: grid;
-      gap: 2.5rem;
-    }
-    @media (min-width: 768px) {
-      .how-steps {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 2.5rem;
-        position: relative;
-      }
-      .how-steps::before {
-        content: '';
-        position: absolute;
-        top: 1.25rem;
-        left: 16.666%;
-        right: 16.666%;
-        height: 2px;
-        background: linear-gradient(90deg, transparent, #074b39 8%, #074b39 92%, transparent);
-        transform: scaleX(0);
-        transform-origin: left center;
-        transition: transform 850ms cubic-bezier(0.22, 0.61, 0.36, 1);
-        z-index: 0;
-      }
-      .is-in.how-steps::before,
-      html:not(.reveal-ready) .how-steps::before {
-        transform: scaleX(1);
-      }
-    }
-
-    .how-steps__item {
-      position: relative;
-      z-index: 1;
-      opacity: 0;
-      transform: translateY(8px);
-      transition:
-        opacity 500ms cubic-bezier(0.22, 0.61, 0.36, 1),
-        transform 500ms cubic-bezier(0.22, 0.61, 0.36, 1);
-      transition-delay: calc(var(--i, 0) * 110ms + 200ms);
-    }
-    .is-in .how-steps__item,
-    html:not(.reveal-ready) .how-steps__item {
-      opacity: 1;
-      transform: none;
-    }
-
-    .how-steps__mark {
-      display: grid;
-      place-items: center;
-      width: 2.5rem;
-      height: 2.5rem;
-      margin-bottom: 1.25rem;
-      border-radius: 999px;
-      background: #074b39;
-      color: #fff;
-      box-shadow: 0 0 0 6px #fff;
-    }
-    .how-steps__num {
-      font-family: var(--font-heading), Archivo, sans-serif;
-      font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-    }
-    .how-steps__title {
-      margin: 0;
-      font-family: var(--font-heading), Archivo, sans-serif;
-      font-size: 1.2rem;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      color: #1c1917;
-    }
-    .how-steps__body {
-      margin: 0.55rem 0 0;
-      max-width: 30ch;
-      font-size: 0.95rem;
-      line-height: 1.55;
-      color: #57534e;
-    }
-    @media (min-width: 768px) {
-      .how-steps__title,
-      .how-steps__body {
-        text-align: center;
-      }
-      .how-steps__mark {
-        margin-inline: auto;
-      }
-      .how-steps__body {
-        margin-inline: auto;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .how-steps::before,
-      .how-steps__item {
-        transition: none !important;
-        transform: none !important;
-        opacity: 1 !important;
-      }
-    }
-  </style>
-
-  {/* Pricing — featured panel + supporting tiers */}
-  <section class="border-t border-stone-200 bg-[#f4f7f5]">
-    <div class="mx-auto max-w-6xl px-4 py-16 md:py-20">
-      <div class="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h2 class="font-heading text-3xl font-extrabold tracking-tight text-stone-900 md:text-4xl">What it costs</h2>
-          <p class="mt-2 max-w-[65ch] text-stone-600">Priced by how much space it takes in the truck.</p>
+  {/* ── Pricing ──────────────────────────────────────────────────────── */}
+  <section class="band band-black on-dark">
+    <div class="wrap">
+      <div class="price-head">
+        <div class="sec-head">
+          <p class="kicker">Pricing</p>
+          <h2>What it costs</h2>
+          <p>Priced by how much space it takes in the truck, not by the hour.</p>
         </div>
-        <a href="/pricing" class="text-sm font-semibold text-brand hover:underline">Full pricing</a>
+        <a href="/pricing" class="btn-ind is-outline-light">Full price list</a>
       </div>
 
-      <div class="mt-10 grid gap-4 lg:grid-cols-12">
-        <div class="flex flex-col justify-between rounded-2xl border border-stone-200 bg-white p-7 md:p-9 lg:col-span-5">
-          <div>
-            <p class="text-sm font-medium text-brand">Most booked</p>
-            <h3 class="mt-2 font-heading text-2xl font-extrabold tracking-tight text-stone-900 md:text-3xl">{featuredTier.name}</h3>
-            <p class="mt-3 text-sm leading-relaxed text-stone-600">{featuredTier.covers}</p>
-          </div>
-          <div class="mt-8">
-            <p class="font-heading text-4xl font-extrabold tracking-tight text-stone-900 md:text-5xl">{featuredTier.price}</p>
-            <a href="/contact" class={cn(buttonVariants(), 'mt-6 h-11 w-full sm:w-auto')}>
-              Get a quote
+      <div class="price-grid">
+        <div class="price-feature">
+          <p class="kicker">Most booked</p>
+          <h3>{featuredTier.name}</h3>
+          <p class="price-covers">{featuredTier.covers}</p>
+          <p class="price-big">{featuredTier.price}</p>
+          <a href="/contact" class="btn-ind">Get a quote</a>
+        </div>
+        <ul class="price-list">
+          {otherTiers.map((t) => (
+            <li>
+              <div>
+                <h3 class="price-name">{t.name}</h3>
+                <p class="price-covers">{t.covers}</p>
+              </div>
+              <p class="price-amt">{t.price}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <p class="price-note">{heavyMaterial.note} {priceRule}</p>
+    </div>
+  </section>
+
+  {/* ── Areas ────────────────────────────────────────────────────────── */}
+  <section class="areas">
+    <div class="areas-photo">
+      <img
+        src={images.constructionYard.src}
+        alt={images.constructionYard.alt}
+        width={images.constructionYard.width}
+        height={images.constructionYard.height}
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <div class="areas-copy">
+      <p class="kicker">Service area</p>
+      <h2>Where we work</h2>
+      <p class="areas-sub">Out of Chantilly across four counties. Same price list everywhere, with no distance fee.</p>
+      <ul class="county-grid">
+        {counties.map((county) => (
+          <li>
+            <a href={`/locations/${county.id}`}>
+              {county.data.title.replace(' County', '')}
+              <span>County</span>
             </a>
-          </div>
-        </div>
-        <ul class="grid list-none gap-3 p-0 sm:grid-cols-3 lg:col-span-7 lg:grid-cols-1">
-          {
-            otherTiers.map((t) => (
-              <li class="flex flex-col justify-between rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 lg:flex-row lg:items-center lg:gap-6">
-                <div class="min-w-0">
-                  <p class="font-heading text-lg font-extrabold tracking-tight text-stone-900">{t.name}</p>
-                  <p class="mt-1 text-sm leading-relaxed text-stone-500">{t.covers}</p>
-                </div>
-                <p class="mt-3 shrink-0 font-heading text-2xl font-extrabold tracking-tight text-stone-900 lg:mt-0 lg:text-right">
-                  {t.price}
-                </p>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-      <p class="mt-6 max-w-[65ch] text-sm leading-relaxed text-stone-500">
-        {heavyMaterial.note} {priceRule}
-      </p>
-    </div>
-  </section>
-
-  {/* Areas — photo + county tiles */}
-  <section class="bg-white">
-    <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2 md:gap-14 md:py-20">
-      <div class="overflow-hidden rounded-2xl ring-1 ring-stone-200">
-        <img
-          src={images.constructionYard.src}
-          alt={images.constructionYard.alt}
-          width={images.constructionYard.width}
-          height={images.constructionYard.height}
-          loading="lazy"
-          decoding="async"
-          class="aspect-[4/3] w-full object-cover"
-        />
-      </div>
-      <div>
-        <h2 class="font-heading text-3xl font-extrabold tracking-tight text-stone-900 md:text-4xl">Where we work</h2>
-        <p class="mt-3 max-w-[65ch] text-lg leading-relaxed text-stone-600">
-          Out of Chantilly across four counties. Same price list everywhere — no distance fee.
-        </p>
-        <ul class="mt-8 grid list-none grid-cols-2 gap-3 p-0">
-          {
-            counties.map((county) => (
-              <li>
-                <a
-                  href={`/locations/${county.id}`}
-                  class="flex h-full items-center rounded-xl border border-stone-200 bg-white px-4 py-4 font-heading text-base font-extrabold tracking-tight text-stone-900 transition hover:border-brand/30 hover:bg-[#eef5f1] hover:text-brand"
-                >
-                  {county.data.title.replace(' County', '')}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-        <div class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-          <a href="/locations" class="font-semibold text-brand hover:underline">All towns</a>
-          <a href="/about" class="font-semibold text-stone-700 hover:text-brand hover:underline">About us</a>
-        </div>
+          </li>
+        ))}
+      </ul>
+      <div class="areas-links">
+        <a href="/locations" class="btn-ind is-sm">All towns</a>
+        <a href="/about" class="btn-ind is-outline is-sm">About us</a>
       </div>
     </div>
   </section>
 
-  <section class="border-t border-stone-200 bg-white">
-    <div class="mx-auto max-w-6xl px-4 py-16">
+  {/* ── FAQ ──────────────────────────────────────────────────────────── */}
+  <section class="band band-concrete">
+    <div class="wrap faq-wrap">
       <FAQ items={homeFaq} title="Common questions" openFirst />
     </div>
   </section>
 
-  <section class="border-t border-stone-200 bg-[#f4f7f5]" id="quote">
-    <div class="mx-auto max-w-6xl px-4 py-16 md:py-20">
-      <div class="mb-10 max-w-2xl">
-        <h2 class="font-heading text-3xl font-extrabold tracking-tight text-stone-900 md:text-4xl">Get a price</h2>
-        <p class="mt-3 text-lg leading-relaxed text-stone-600">
-          Request online, or call {site.phone.display}. No obligation.
-        </p>
+  {/* ── Quote ────────────────────────────────────────────────────────── */}
+  <section class="band" id="quote">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Free estimate</p>
+        <h2>Get a price</h2>
+        <p>Request online, or call {site.phone.display}. No obligation.</p>
       </div>
       <JobberRequest />
     </div>
   </section>
+
+  {/* ── Closing band ─────────────────────────────────────────────────── */}
+  <section class="closing band-green">
+    <div class="wrap closing-row">
+      <h2>Ready to clear it out?</h2>
+      <div class="closing-actions">
+        <a href={phoneHref} class="btn-ind is-white" data-track="call-cta">Call {site.phone.display}</a>
+        <a href={smsHref} class="btn-ind is-outline-light">Text a photo</a>
+      </div>
+    </div>
+  </section>
 </Base>
+
+<style>
+  /* Hero: black panel with the headline, real photo bleeding to the edge. */
+  .hero {
+    display: grid;
+    background: #161616;
+    color: #fff;
+  }
+  .hero-photo {
+    position: relative;
+    order: 2;
+    height: 300px;
+    overflow: hidden;
+  }
+  .hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 55%;
+  }
+  .hero-copy {
+    padding: 2.5rem 1.25rem 3rem;
+  }
+  .hero-copy .kicker {
+    color: #b58645;
+  }
+  .hero-title {
+    font-style: italic;
+    font-size: clamp(3rem, 1.4rem + 6.4vw, 6.25rem);
+    line-height: 0.9;
+    color: #fff;
+  }
+  .hero-sub {
+    margin-top: 1.5rem;
+    max-width: 46ch;
+    font-size: 1.15rem;
+    color: rgb(255 255 255 / 0.82);
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+  .hero-area {
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgb(255 255 255 / 0.18);
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: rgb(255 255 255 / 0.7);
+  }
+  @media (min-width: 1024px) {
+    .hero {
+      grid-template-columns: 1fr 1fr;
+      min-height: min(78vh, 760px);
+    }
+    .hero-photo {
+      height: auto;
+    }
+    .hero-photo img {
+      position: absolute;
+      inset: 0;
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 4rem 3.5rem 4rem max(2rem, calc((100vw - 1240px) / 2 + 2rem));
+    }
+  }
+
+  /* Facts: green rule on top, four columns divided by hairlines. */
+  .facts {
+    background: #fff;
+    border-top: 6px solid #074b39;
+    border-bottom: 1px solid #e2e2de;
+  }
+  .facts-row {
+    list-style: none;
+    margin-block: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .facts-row li {
+    padding: 1.75rem 0;
+    border-bottom: 1px solid #e2e2de;
+  }
+  .facts-row li:last-child {
+    border-bottom: 0;
+  }
+  .fact-title {
+    font-size: 1.6rem;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    color: #074b39;
+  }
+  .facts-row p {
+    font-size: 0.98rem;
+    color: #4a4a47;
+  }
+  @media (min-width: 700px) {
+    .facts-row {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .facts-row li {
+      padding: 2rem 1.5rem;
+      border-bottom: 0;
+      border-left: 1px solid #e2e2de;
+    }
+  }
+  @media (min-width: 1100px) {
+    .facts-row {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .facts-row li:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+  }
+
+  .center-row {
+    display: flex;
+    justify-content: center;
+    margin-top: 2.5rem;
+  }
+
+  /* Steps: big numerals, a real sequence. */
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2.5rem;
+  }
+  .steps li {
+    border-top: 4px solid #161616;
+    padding-top: 1.25rem;
+  }
+  .step-num {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 5.5rem;
+    line-height: 0.85;
+    color: #074b39;
+    margin-bottom: 1rem;
+  }
+  .steps h3 {
+    margin-bottom: 0.6rem;
+  }
+  .steps p {
+    color: #4a4a47;
+    max-width: 34ch;
+  }
+  @media (min-width: 800px) {
+    .steps {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+  }
+
+  /* Pricing on black. */
+  .price-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 2.75rem;
+  }
+  .price-head .sec-head {
+    margin-bottom: 0;
+  }
+  .on-dark h2,
+  .on-dark h3 {
+    color: #fff;
+  }
+  .price-grid {
+    display: grid;
+    gap: 6px;
+  }
+  .price-feature {
+    background: #074b39;
+    padding: 2.25rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .price-feature .kicker {
+    color: #e6c58f;
+  }
+  .price-feature h3 {
+    font-size: 2.4rem;
+  }
+  .price-covers {
+    margin-top: 0.5rem;
+    color: rgb(255 255 255 / 0.75);
+    font-size: 0.98rem;
+  }
+  .price-big {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(3rem, 2rem + 3vw, 4.5rem);
+    line-height: 1;
+    margin: 1.75rem 0 1.5rem;
+  }
+  .price-feature .btn-ind {
+    background: #fff;
+    color: #161616;
+  }
+  .price-feature .btn-ind:hover {
+    background: #b58645;
+    color: #161616;
+  }
+  .price-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .price-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    background: #222220;
+    padding: 1.5rem 1.75rem;
+  }
+  .price-name {
+    font-size: 1.6rem;
+  }
+  .price-amt {
+    flex: none;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 2.2rem;
+    line-height: 1;
+    color: #b58645;
+    text-align: right;
+  }
+  .price-note {
+    margin-top: 1.5rem;
+    max-width: 70ch;
+    font-size: 0.95rem;
+    color: rgb(255 255 255 / 0.65);
+  }
+  @media (min-width: 1024px) {
+    .price-grid {
+      grid-template-columns: 5fr 7fr;
+    }
+  }
+  @media (max-width: 520px) {
+    .price-list li {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .price-amt {
+      text-align: left;
+    }
+  }
+
+  /* Areas: photo bleeds left, county tiles are hard-edged blocks. */
+  .areas {
+    display: grid;
+    background: #fff;
+  }
+  .areas-photo {
+    min-height: 280px;
+    position: relative;
+  }
+  .areas-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .areas-copy {
+    padding: 3rem 1.25rem;
+  }
+  .areas-sub {
+    margin-top: 1rem;
+    font-size: 1.125rem;
+    color: #4a4a47;
+    max-width: 48ch;
+  }
+  .county-grid {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .county-grid a {
+    display: flex;
+    flex-direction: column;
+    padding: 1.1rem 1.25rem;
+    background: #f3f3f1;
+    border-left: 5px solid #074b39;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.6rem;
+    line-height: 1;
+    text-transform: uppercase;
+    color: #161616;
+    text-decoration: none;
+  }
+  .county-grid a span {
+    margin-top: 0.3rem;
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #8a6430;
+  }
+  .county-grid a:hover {
+    background: #074b39;
+    color: #fff;
+  }
+  .county-grid a:hover span {
+    color: #e6c58f;
+  }
+  .areas-links {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+  @media (min-width: 1024px) {
+    .areas {
+      grid-template-columns: 1fr 1fr;
+    }
+    .areas-photo img {
+      position: absolute;
+      inset: 0;
+    }
+    .areas-copy {
+      padding: 5rem max(2rem, calc((100vw - 1240px) / 2 + 2rem)) 5rem 3.5rem;
+    }
+  }
+
+  .faq-wrap {
+    max-width: 900px;
+  }
+
+  .closing {
+    padding-block: 3rem;
+  }
+  .closing-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .closing h2 {
+    color: #fff;
+  }
+  .closing-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+</style>

@@ -19,18 +19,18 @@ const shortName: Record<string, string> = {
 const shots: ImageKey[] = ['garageRenovation', 'constructionYard', 'yardDemo', 'constructionDebris'];
 ---
 
-<footer class="bg-brand text-white">
+<footer class="site-footer bg-[#161616] text-white" style="border-top: 6px solid #074b39">
   <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-4">
     <div>
       <BrandMark inverted size="lockup" />
       <p class="mt-4 max-w-xs text-sm leading-relaxed text-white/70">
         Junk removal out of Chantilly, across Northern Virginia.
       </p>
-      <a href={phoneHref} class="mt-4 inline-block text-sm font-semibold hover:underline">{site.phone.display}</a>
+      <a href={phoneHref} class="foot-phone mt-5 inline-block">{site.phone.display}</a>
     </div>
 
     <div>
-      <h2 class="text-sm font-semibold text-white">Company</h2>
+      <h2 class="foot-h">Company</h2>
       <ul class="mt-4 space-y-2 text-sm text-white/70">
         <li><a href="/" class="hover:text-white">Home</a></li>
         <li><a href="/about" class="hover:text-white">About</a></li>
@@ -41,7 +41,7 @@ const shots: ImageKey[] = ['garageRenovation', 'constructionYard', 'yardDemo', '
     </div>
 
     <div>
-      <h2 class="text-sm font-semibold text-white">Services</h2>
+      <h2 class="foot-h">Services</h2>
       <ul class="mt-4 space-y-2 text-sm text-white/70">
         {services.map((s) => (
           <li><a href={`/services/${s.id}`} class="hover:text-white">{shortName[s.id] ?? s.title}</a></li>
@@ -50,7 +50,7 @@ const shots: ImageKey[] = ['garageRenovation', 'constructionYard', 'yardDemo', '
     </div>
 
     <div>
-      <h2 class="text-sm font-semibold text-white">Gallery</h2>
+      <h2 class="foot-h">Gallery</h2>
       <ul class="mt-4 grid grid-cols-2 gap-2">
         {
           shots.map((key) => (
@@ -61,7 +61,7 @@ const shots: ImageKey[] = ['garageRenovation', 'constructionYard', 'yardDemo', '
                 width={images[key].width}
                 height={images[key].height}
                 loading="lazy"
-                class="aspect-square w-full rounded-md object-cover"
+                class="aspect-square w-full object-cover"
               />
             </li>
           ))
@@ -76,3 +76,31 @@ const shots: ImageKey[] = ['garageRenovation', 'constructionYard', 'yardDemo', '
     </p>
   </div>
 </footer>
+
+<style>
+  .foot-h {
+    font-family: var(--font-ui) !important;
+    font-size: 0.85rem !important;
+    font-weight: 700;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase;
+    color: #b58645;
+    line-height: 1.2;
+  }
+  .foot-phone {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.9rem;
+    line-height: 1;
+    color: #fff;
+    text-decoration: none;
+  }
+  .foot-phone:hover {
+    color: #b58645;
+  }
+  .site-footer ul a {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+</style>

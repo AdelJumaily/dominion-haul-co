@@ -1,0 +1,313 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   DOMINION HAUL — INDUSTRIAL LAYER
+   Square edges, condensed all-caps headings, serif body, flat brand colour.
+   Modelled on a trade/manufacturer site, not a SaaS template.
+   This file is unlayered on purpose: it overrides Tailwind utilities and the
+   older component styles wherever they still ask for rounding or soft shadows.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --black: #161616;
+  --charcoal: #222220;
+  --paper: #ffffff;
+  --concrete: #f3f3f1;
+  --steel: #d6d6d2;
+  --green: #074b39;
+  --green-deep: #04291f;
+  --gold: #b58645;
+  --gold-deep: #8a6430;
+  --header-h: 72px;
+}
+
+/* No rounded corners anywhere. */
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+
+/* Flat: no soft drop shadows or rings used as decoration. */
+.shadow-sm,
+.shadow,
+.shadow-md,
+.shadow-lg,
+.shadow-xl,
+.card-link:hover {
+  box-shadow: none !important;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--black);
+  background: var(--paper);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+/* ── Headings ─────────────────────────────────────────────────────────────── */
+h1,
+h2,
+h3,
+h4,
+.font-heading,
+.display {
+  font-family: var(--font-display) !important;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0 !important;
+  line-height: 0.98;
+  color: inherit;
+}
+h1 {
+  font-size: clamp(2.75rem, 1.6rem + 4.6vw, 5.25rem);
+}
+h2 {
+  font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.4rem);
+}
+h3 {
+  font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.85rem);
+  line-height: 1.02;
+}
+h4 {
+  font-size: 1.25rem;
+}
+
+/* Small label above a heading: Barlow, bold caps, gold. */
+.eyebrow,
+.kicker {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  margin-bottom: 0.5rem;
+}
+.on-dark .kicker,
+.on-dark .eyebrow {
+  color: var(--gold);
+}
+
+/* UI text: nav, buttons, labels, prices. */
+.ui,
+nav,
+.btn,
+button,
+label,
+summary,
+th,
+.call-bar,
+.chip {
+  font-family: var(--font-ui);
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────────────── */
+.btn,
+.btn-ind {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 52px;
+  padding: 0.85rem 1.6rem;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 2px solid transparent;
+  background: var(--green);
+  color: #fff;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+.btn:hover,
+.btn-ind:hover {
+  background: var(--green-deep);
+  color: #fff;
+}
+.btn-ind.is-white {
+  background: #fff;
+  color: var(--black);
+  border-color: #fff;
+}
+.btn-ind.is-white:hover {
+  background: var(--concrete);
+  color: var(--black);
+}
+.btn-ind.is-outline-light {
+  background: transparent;
+  color: #fff;
+  border-color: #fff;
+}
+.btn-ind.is-outline-light:hover {
+  background: #fff;
+  color: var(--black);
+}
+.btn-ind.is-outline {
+  background: #fff;
+  color: var(--black);
+  border-color: var(--black);
+}
+.btn-ind.is-outline:hover {
+  background: var(--black);
+  color: #fff;
+}
+.btn-ind.is-sm {
+  min-height: 42px;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.88rem;
+}
+
+/* Outline variants from the old system become hard black outlines. */
+.btn-ghost,
+.btn-outline {
+  background: transparent;
+  color: var(--black);
+  border-color: var(--black);
+}
+.btn-ghost:hover,
+.btn-outline:hover {
+  background: var(--black);
+  color: #fff;
+}
+
+/* ── Surfaces ─────────────────────────────────────────────────────────────── */
+.card,
+.table-scroll,
+.frame {
+  border-radius: 0;
+}
+.card {
+  background: var(--concrete);
+  border: 0;
+}
+.frame-offset::after {
+  display: none;
+}
+
+/* Every grey-green page wash from the old theme becomes white or concrete. */
+.bg-\[\#f4f7f5\] {
+  background-color: var(--concrete) !important;
+}
+.bg-\[\#eef5f1\] {
+  background-color: var(--concrete) !important;
+}
+.hover\:bg-\[\#eef5f1\]:hover {
+  background-color: var(--concrete) !important;
+}
+
+/* Stone text tints read as generic. Pull them to true neutrals. */
+.text-stone-900 {
+  color: var(--black) !important;
+}
+.text-stone-600,
+.text-stone-500 {
+  color: #4a4a47 !important;
+}
+
+/* Tables */
+thead th {
+  background: var(--black);
+  color: #fff;
+  font-family: var(--font-ui);
+  letter-spacing: 0.06em;
+}
+.table-scroll {
+  border: 1px solid var(--steel);
+}
+
+/* Form fields: square, thicker rule, no glow ring. */
+.field input,
+.field textarea,
+.field select {
+  border: 2px solid var(--steel);
+  background: #fff;
+}
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  border-color: var(--black);
+  box-shadow: none;
+}
+
+/* FAQ */
+.faq-item {
+  border-bottom: 1px solid var(--steel);
+}
+.faq-item summary {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+/* Section helpers used by the redesigned homepage and shared components. */
+.wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 768px) {
+  .wrap {
+    padding-inline: 2rem;
+  }
+}
+.band {
+  padding-block: clamp(3.5rem, 2rem + 5vw, 6rem);
+}
+.band-concrete {
+  background: var(--concrete);
+}
+.band-black {
+  background: var(--black);
+  color: #fff;
+}
+.band-green {
+  background: var(--green);
+  color: #fff;
+}
+.sec-head {
+  max-width: 46rem;
+  margin-bottom: 2.75rem;
+}
+.sec-head.center {
+  margin-inline: auto;
+  text-align: center;
+}
+.sec-head p {
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  color: #4a4a47;
+  max-width: 60ch;
+}
+.sec-head.center p {
+  margin-inline: auto;
+}
+.on-dark .sec-head p,
+.band-black .sec-head p,
+.band-green .sec-head p {
+  color: rgb(255 255 255 / 0.78);
+}
+
+/* Scroll-reveal is removed from the redesign: content is simply there. */
+.reveal-ready [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Keep the gold label colour inside section heads (overrides .sec-head p). */
+.sec-head .kicker {
+  margin-top: 0;
+  font-size: 0.82rem;
+  color: var(--gold-deep);
+}
+.on-dark .sec-head .kicker,
+.band-black .sec-head .kicker,
+.band-green .sec-head .kicker {
+  color: var(--gold);
+}

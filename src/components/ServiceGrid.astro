@@ -1,152 +1,150 @@
 ---
 /**
- * Homepage "What we haul" mosaic.
- * Uses dedicated service stills (not the job gallery) for consistent crops.
+ * Service cards: flat concrete tiles, tagline, condensed title, real job photo,
+ * two square actions. Photos come from each service's `image` key in
+ * config/services.ts, which points at real job photos (public/images/jobs).
  */
 import { services } from '../config/services';
+import { images, smsHref } from '../config/site';
 
 interface Props {
   locationTitle?: string;
-  /** Kept for callers; photo tiles always use a dark scrim + light type. */
+  /** Kept for existing callers. */
   onDark?: boolean;
 }
 const { locationTitle } = Astro.props;
-
-const photos: Record<string, { src: string; alt: string }> = {
-  'junk-removal': {
-    src: '/images/services/household.webp',
-    alt: 'Household junk on a driveway: trash bags, boxes, mattress, and a bookshelf',
-  },
-  'furniture-removal': {
-    src: '/images/services/furniture.webp',
-    alt: 'Sofa, dresser, and mattress staged for furniture removal',
-  },
-  'appliance-removal': {
-    src: '/images/services/appliances.webp',
-    alt: 'Refrigerator, washer, and stove ready for appliance haul-away',
-  },
-  'garage-basement-attic-cleanouts': {
-    src: '/images/services/garage.webp',
-    alt: 'Cluttered garage packed with boxes, bins, and tools',
-  },
-  'estate-cleanouts': {
-    src: '/images/services/estate.webp',
-    alt: 'Living room with stacked boxes during an estate cleanout',
-  },
-  'yard-waste-removal': {
-    src: '/images/services/yard.webp',
-    alt: 'Cut branches and yard waste bags on a lawn',
-  },
-  'construction-debris-removal': {
-    src: '/images/services/remodel.webp',
-    alt: 'Drywall and lumber debris from a remodel tear-out',
-  },
-};
 
 const shortLabel: Record<string, string> = {
   'junk-removal': 'Household junk',
   'furniture-removal': 'Furniture',
   'appliance-removal': 'Appliances',
-  'garage-basement-attic-cleanouts': 'Garage and attic',
+  'garage-basement-attic-cleanouts': 'Garage & attic',
   'estate-cleanouts': 'Estate cleanouts',
   'yard-waste-removal': 'Yard waste',
   'construction-debris-removal': 'Remodel debris',
 };
 
+const tagline: Record<string, string> = {
+  'junk-removal': 'Boxes, bags, clutter',
+  'furniture-removal': 'Couches to dressers',
+  'appliance-removal': 'Fridges, washers, stoves',
+  'garage-basement-attic-cleanouts': 'Top floor to bottom',
+  'estate-cleanouts': 'Whole-house cleanouts',
+  'yard-waste-removal': 'Brush, branches, sheds',
+  'construction-debris-removal': 'Drywall, lumber, tile',
+};
+
 const ordered = [...services].sort((a, b) => a.order - b.order);
-const [lead, ...rest] = ordered;
 ---
 
-{
-  lead && (
-    <div class="grid gap-2.5 sm:gap-3 lg:grid-cols-12 lg:grid-rows-2">
-      <a
-        href={`/services/${lead.id}`}
-        class="group relative block overflow-hidden rounded-2xl ring-1 ring-black/5 lg:col-span-7 lg:row-span-2"
-      >
-        <img
-          src={photos[lead.id].src}
-          alt={photos[lead.id].alt}
-          width="1200"
-          height="900"
-          loading="lazy"
-          decoding="async"
-          class="aspect-[4/3] h-full w-full object-cover transition duration-500 ease-out group-hover:scale-[1.03] lg:aspect-auto lg:min-h-[28rem]"
-        />
-        <div
-          class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"
-          aria-hidden="true"
-        ></div>
-        <div class="absolute inset-x-0 bottom-0 p-5 md:p-7">
-          <h3 class="font-heading text-2xl font-extrabold tracking-tight text-white md:text-3xl">
-            {shortLabel[lead.id] ?? lead.title}
-          </h3>
-          <p class="mt-2 max-w-md text-sm leading-relaxed text-white/80 md:text-base">{lead.short}</p>
-        </div>
-      </a>
-
-      {
-        rest.slice(0, 2).map((s) => (
-          <a
-            href={`/services/${s.id}`}
-            class="group relative block overflow-hidden rounded-2xl ring-1 ring-black/5 lg:col-span-5"
-          >
-            <img
-              src={photos[s.id].src}
-              alt={photos[s.id].alt}
-              width="1200"
-              height="900"
-              loading="lazy"
-              decoding="async"
-              class="aspect-[16/10] h-full w-full object-cover transition duration-500 ease-out group-hover:scale-[1.03]"
-            />
-            <div
-              class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"
-              aria-hidden="true"
-            ></div>
-            <div class="absolute inset-x-0 bottom-0 p-4 md:p-5">
-              <h3 class="font-heading text-lg font-extrabold tracking-tight text-white md:text-xl">
-                {shortLabel[s.id] ?? s.title}
-              </h3>
-              <p class="mt-1 line-clamp-2 text-sm leading-relaxed text-white/80">{s.short}</p>
-            </div>
-          </a>
-        ))
-      }
-    </div>
-  )
-}
-
-<ul class="mt-2.5 grid list-none gap-2.5 p-0 sm:mt-3 sm:grid-cols-2 sm:gap-3 lg:grid-cols-4">
+<ul class="svc-grid">
   {
-    rest.slice(2).map((s) => (
-      <li>
-        <a
-          href={`/services/${s.id}`}
-          class="group relative block overflow-hidden rounded-2xl ring-1 ring-black/5"
-        >
-          <img
-            src={photos[s.id].src}
-            alt={photos[s.id].alt}
-            width="1200"
-            height="900"
-            loading="lazy"
-            decoding="async"
-            class="aspect-[4/3] w-full object-cover transition duration-500 ease-out group-hover:scale-[1.03]"
-          />
-          <div
-            class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"
-            aria-hidden="true"
-          ></div>
-          <div class="absolute inset-x-0 bottom-0 p-4">
-            <h3 class="font-heading text-base font-extrabold tracking-tight text-white">
-              {shortLabel[s.id] ?? s.title}
-            </h3>
+    ordered.map((s) => {
+      const img = images[s.image];
+      return (
+        <li class="svc-card">
+          <p class="kicker">{tagline[s.id] ?? ''}</p>
+          <h3 class="svc-title">{shortLabel[s.id] ?? s.title}</h3>
+          <a href={`/services/${s.id}`} class="svc-photo" tabindex="-1" aria-hidden="true">
+            <img src={img.src} alt="" width={img.width} height={img.height} loading="lazy" decoding="async" />
+          </a>
+          <div class="svc-actions">
+            <a href={`/services/${s.id}`} class="btn-ind is-outline is-sm">
+              Details<span class="sr-only"> on {shortLabel[s.id] ?? s.title}</span>
+            </a>
+            <a href="/contact" class="btn-ind is-sm">Get a quote</a>
           </div>
-        </a>
-      </li>
-    ))
+        </li>
+      );
+    })
   }
+  <li class="svc-card svc-card-dark">
+    <p class="kicker">Not on the list?</p>
+    <h3 class="svc-title">Send us a photo</h3>
+    <p class="svc-note">
+      Text a picture of the pile and we'll tell you what it costs to haul.
+    </p>
+    <div class="svc-actions">
+      <a href={smsHref} class="btn-ind is-white is-sm">Text a photo</a>
+    </div>
+  </li>
 </ul>
 
 {locationTitle && <p class="sr-only">Services available in {locationTitle}</p>}
+
+<style>
+  .svc-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 600px) {
+    .svc-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1024px) {
+    .svc-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .svc-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: #fff;
+    padding: 1.75rem 1.25rem 1.25rem;
+  }
+  :global(.band-concrete) .svc-card {
+    background: #fff;
+  }
+  :global(.band-white) .svc-card {
+    background: #f3f3f1;
+  }
+  .svc-card .kicker {
+    margin-bottom: 0.2rem;
+  }
+  .svc-title {
+    font-size: 2rem;
+    line-height: 1;
+    margin-bottom: 1.1rem;
+  }
+  .svc-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #e2e2de;
+  }
+  .svc-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .svc-actions {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 1.1rem;
+  }
+  .svc-card-dark {
+    background: #161616 !important;
+    color: #fff;
+    justify-content: center;
+  }
+  .svc-card-dark .kicker {
+    color: #b58645;
+  }
+  .svc-card-dark .svc-title {
+    color: #fff;
+  }
+  .svc-note {
+    max-width: 26ch;
+    color: rgb(255 255 255 / 0.78);
+  }
+</style>

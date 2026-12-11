@@ -14,14 +14,14 @@ const {
 } = Astro.props;
 ---
 
-<section class="bg-brand text-white">
+<section class="bg-brand text-white" style="border-top: 6px solid #b58645">
   <div class="mx-auto grid max-w-6xl items-end gap-8 px-4 py-16 md:grid-cols-2">
     <div>
       <h2 class="font-heading text-3xl font-extrabold tracking-tight text-white md:text-4xl">{heading}</h2>
       <p class="mt-4 max-w-[65ch] text-base leading-relaxed text-white/80 md:text-lg">{sub}</p>
     </div>
     <div class="grid justify-items-start gap-4 md:justify-items-end">
-      <a href={phoneHref} class="font-heading text-3xl font-extrabold tracking-tight text-white hover:underline" data-track="call-cta">
+      <a href={phoneHref} class="font-heading text-5xl font-extrabold text-white hover:text-[#e6c58f]" data-track="call-cta">
         {site.phone.display}
       </a>
       <div class="flex flex-wrap gap-3">

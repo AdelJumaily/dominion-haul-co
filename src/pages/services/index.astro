@@ -5,7 +5,7 @@ import CTABand from '../../components/CTABand.astro';
 import FAQ from '../../components/FAQ.astro';
 import { buttonVariants } from '../../components/ui/button';
 import { cn } from 'cn';
-import { site, phoneHref } from '../../config/site';
+import { site, phoneHref, images } from '../../config/site';
 import { services } from '../../config/services';
 import { tiers } from '../../config/pricing';
 
@@ -14,37 +14,10 @@ const crumbs = [
   { name: 'Services', url: '/services' },
 ];
 
-/** Editorial photos — dedicated service stills, not the job gallery. */
-const photos: Record<string, { src: string; alt: string }> = {
-  'junk-removal': {
-    src: '/images/services/household.webp',
-    alt: 'Household junk set out on a driveway: bags, boxes, a mattress, and a bookshelf',
-  },
-  'furniture-removal': {
-    src: '/images/services/furniture.webp',
-    alt: 'Sofa, wooden dresser, and mattress ready for furniture removal',
-  },
-  'appliance-removal': {
-    src: '/images/services/appliances.webp',
-    alt: 'Refrigerator, washing machine, and stove staged for appliance haul-away',
-  },
-  'garage-basement-attic-cleanouts': {
-    src: '/images/services/garage.webp',
-    alt: 'Cluttered garage packed with boxes, bins, tools, and a bicycle',
-  },
-  'estate-cleanouts': {
-    src: '/images/services/estate.webp',
-    alt: 'Living room with stacked boxes and household items during an estate cleanout',
-  },
-  'yard-waste-removal': {
-    src: '/images/services/yard.webp',
-    alt: 'Cut branches, brush, and yard bags piled on a lawn',
-  },
-  'construction-debris-removal': {
-    src: '/images/services/remodel.webp',
-    alt: 'Drywall, wood trim, and cabinet pieces from a remodel tear-out',
-  },
-};
+/** Real job photos, taken from each service's `image` key in config/services.ts. */
+const photos: Record<string, { src: string; alt: string }> = Object.fromEntries(
+  services.map((s) => [s.id, { src: images[s.image].src, alt: images[s.image].alt }])
+);
 
 const shortLabel: Record<string, string> = {
   'junk-removal': 'Household junk',

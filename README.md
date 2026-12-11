@@ -1,7 +1,7 @@
 # Dominion Haul — marketing site
 
 Static site built with [Astro](https://astro.build). 32 pages, minimal JavaScript.
-Fonts are self-hosted (Archivo for headings, Inter for body) via `@fontsource`,
+Fonts are self-hosted (Barlow Condensed for headings, Barlow for nav and buttons, Source Serif 4 for body) via `@fontsource`,
 imported in `src/layouts/Base.astro`. No Google Fonts request at runtime.
 
 ```bash
@@ -234,7 +234,7 @@ is always available as a full-size button nearby and in the fixed mobile call ba
 Dark sections: add `data-band="dark"` to any `<section>`. It flips the semantic colour tokens
 wholesale; no component needs a dark variant.
 
-Type is Archivo 800 for headings and Inter 400/500/600 for body, self-hosted from
+Type is Barlow Condensed 800 (all caps) for headings, Barlow 500–700 for nav, buttons and labels, and Source Serif 4 for body. No rounded corners anywhere — see `src/styles/industrial.css`. Fonts are, self-hosted from
 `@fontsource` in `Base.astro`. All caps are only used for short labels and the nav.
 
 ## Performance notes

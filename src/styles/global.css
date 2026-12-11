@@ -16,11 +16,11 @@
   --accent-hot: var(--green-deep);
   --accent-deep: var(--green-deep);
 
-  --ink: #1c1917;
+  --ink: #161616;
   --ink-soft: #2a2622;
   --ink-line: #d9d3c8;
-  --surface: #f4f7f5;
-  --surface-sunk: #e7efeb;
+  --surface: #ffffff;
+  --surface-sunk: #f3f3f1;
   --surface-raised: #ffffff;
   --muted: #5c564e;
   --muted-light: #8a8378;
@@ -44,8 +44,9 @@
   --step-5: clamp(2.49rem, 1.87rem + 3.09vw, 4.73rem);
   --step-6: clamp(2.99rem, 2.02rem + 4.83vw, 6.31rem);
 
-  --font-display: 'Archivo', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
-  --font-sans: 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+  --font-ui: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, monospace;
 
   --sp-1: 0.25rem;
@@ -64,9 +65,9 @@
   --container-wide: 1400px;
   --container-tight: 760px;
 
-  --r-sm: 8px;
-  --r-md: 12px;
-  --r-lg: 16px;
+  --r-sm: 0;
+  --r-md: 0;
+  --r-lg: 0;
 
   --shadow-sm: 0 1px 2px rgb(28 25 23 / 0.05);
   --shadow-md: 0 10px 30px rgb(28 25 23 / 0.08);

@@ -1,9 +1,7 @@
 ---
-import { site, phoneHref } from '../config/site';
+import { site, phoneHref, smsHref } from '../config/site';
 import { getCollection } from 'astro:content';
 import BrandMark from './BrandMark.astro';
-import { buttonVariants } from './ui/button';
-import { cn } from 'cn';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (href: string) => path === href || path.startsWith(href + '/');
@@ -11,152 +9,271 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
 const counties = (await getCollection('locations'))
   .filter((l) => l.data.kind === 'county')
   .sort((a, b) => a.data.title.localeCompare(b.data.title));
+
+const links = [
+  { label: 'Services', href: '/services' },
+  { label: 'Pricing', href: '/pricing' },
+  { label: 'Commercial', href: '/commercial' },
+  { label: 'About', href: '/about' },
+];
 ---
 
 <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="sticky top-3 z-50 px-3 md:px-4">
-  <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 rounded-2xl border border-stone-200 bg-white px-3 py-2.5 shadow-sm md:px-5" aria-label="Primary">
+<header class="site-header">
+  <nav class="hdr wrap" aria-label="Primary">
     <BrandMark />
+
+    <ul class="hdr-links">
+      <li>
+        <a href="/services" class:list={['hdr-link', { 'is-active': isActive('/services') }]} aria-current={isActive('/services') ? 'page' : undefined}>Services</a>
+      </li>
+      <li>
+        <a href="/pricing" class:list={['hdr-link', { 'is-active': isActive('/pricing') }]} aria-current={isActive('/pricing') ? 'page' : undefined}>Pricing</a>
+      </li>
+      <li>
+        <button
+          id="areas-trigger"
+          type="button"
+          data-dropdown-toggle="areas-menu"
+          data-dropdown-trigger="hover"
+          data-dropdown-delay="80"
+          class:list={['hdr-link', { 'is-active': isActive('/locations') }]}
+        >
+          Areas
+          <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"></path></svg>
+        </button>
+        <div id="areas-menu" class="hdr-menu hidden">
+          <ul>
+            {counties.map((c) => (
+              <li><a href={`/locations/${c.id}`}>{c.data.title}</a></li>
+            ))}
+            <li class="hdr-menu-all"><a href="/locations">All towns we serve</a></li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <a href="/commercial" class:list={['hdr-link', { 'is-active': isActive('/commercial') }]} aria-current={isActive('/commercial') ? 'page' : undefined}>Commercial</a>
+      </li>
+      <li>
+        <a href="/about" class:list={['hdr-link', { 'is-active': isActive('/about') }]} aria-current={isActive('/about') ? 'page' : undefined}>About</a>
+      </li>
+    </ul>
+
+    <div class="hdr-actions">
+      <a href="/contact" class="btn-ind is-sm">Get a free quote</a>
+      <a href={phoneHref} class="hdr-phone" data-track="call-header">{site.phone.display}</a>
+    </div>
 
     <button
       type="button"
-      class="inline-flex h-10 w-10 items-center justify-center rounded-lg text-stone-700 hover:bg-stone-100 md:hidden"
+      class="hdr-burger"
       data-collapse-toggle="mobile-nav"
       aria-controls="mobile-nav"
       aria-expanded="false"
       aria-label="Open menu"
     >
-      <svg class="h-5 w-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-        <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h14"></path>
-      </svg>
+      <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5"></path></svg>
     </button>
 
-    <div class="hidden items-center gap-1 md:flex">
-      <a
-        href="/services"
-        class:list={[
-          'rounded-lg px-3 py-2 text-sm font-medium hover:bg-stone-100',
-          isActive('/services') ? 'text-brand' : 'text-stone-800',
-        ]}
-        aria-current={isActive('/services') ? 'page' : undefined}
-      >
-        Services
-      </a>
-
-      <a
-        href="/pricing"
-        class:list={[
-          'rounded-lg px-3 py-2 text-sm font-medium hover:bg-stone-100',
-          isActive('/pricing') ? 'text-brand' : 'text-stone-800',
-        ]}
-        aria-current={isActive('/pricing') ? 'page' : undefined}
-      >
-        Pricing
-      </a>
-
-      <button
-        id="areas-trigger"
-        type="button"
-        data-dropdown-toggle="areas-menu"
-        data-dropdown-trigger="hover"
-        data-dropdown-delay="80"
-        class:list={[
-          'inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium hover:bg-stone-100',
-          isActive('/locations') ? 'text-brand' : 'text-stone-800',
-        ]}
-      >
-        Areas
-        <svg class="h-3.5 w-3.5" aria-hidden="true" viewBox="0 0 20 20" fill="currentColor">
-          <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"></path>
-        </svg>
-      </button>
-      <div
-        id="areas-menu"
-        class="z-50 hidden w-56 rounded-xl border border-stone-200 bg-white py-2 shadow-sm"
-      >
-        <ul class="text-sm">
-          {
-            counties.map((c) => (
-              <li>
-                <a href={`/locations/${c.id}`} class="block px-4 py-2 text-stone-800 hover:bg-stone-50 hover:text-brand">
-                  {c.data.title}
-                </a>
-              </li>
-            ))
-          }
-          <li class="mt-1 border-t border-stone-100 pt-1">
-            <a href="/locations" class="block px-4 py-2 font-semibold text-brand hover:bg-stone-50">
-              All areas
-            </a>
-          </li>
-        </ul>
-      </div>
-
-      <a
-        href="/commercial"
-        class:list={[
-          'rounded-lg px-3 py-2 text-sm font-medium hover:bg-stone-100',
-          isActive('/commercial') ? 'text-brand' : 'text-stone-800',
-        ]}
-        aria-current={isActive('/commercial') ? 'page' : undefined}
-      >
-        Commercial
-      </a>
-      <a
-        href="/about"
-        class:list={[
-          'rounded-lg px-3 py-2 text-sm font-medium hover:bg-stone-100',
-          isActive('/about') ? 'text-brand' : 'text-stone-800',
-        ]}
-        aria-current={isActive('/about') ? 'page' : undefined}
-      >
-        About
-      </a>
-    </div>
-
-    <div class="hidden items-center gap-3 md:flex">
-      <a href={phoneHref} class="text-sm font-semibold text-stone-900 hover:text-brand" data-track="call-header">
-        {site.phone.display}
-      </a>
-      <a href="/contact" class={cn(buttonVariants(), "h-10 px-4 text-sm")}>Get a Free Quote</a>
-    </div>
-
-    <div id="mobile-nav" class="hidden w-full md:hidden">
-      <div class="mt-2 space-y-1 border-t border-stone-100 pt-3">
-        <a href="/services" class="block rounded-lg px-3 py-2.5 text-sm font-medium text-stone-800 hover:bg-stone-50">Services</a>
-        <a href="/pricing" class="block rounded-lg px-3 py-2.5 text-sm font-medium text-stone-800 hover:bg-stone-50">Pricing</a>
-        <details class="group">
-          <summary class="flex cursor-pointer list-none items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium text-stone-800 hover:bg-stone-50">
-            Areas
-            <svg class="h-4 w-4 text-stone-400 group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"></path>
-            </svg>
-          </summary>
-          <ul class="pb-2 pl-3">
-            {
-              counties.map((c) => (
-                <li>
-                  <a href={`/locations/${c.id}`} class="block rounded-lg px-3 py-2 text-sm text-stone-700 hover:bg-stone-50">
-                    {c.data.title}
-                  </a>
-                </li>
-              ))
-            }
-            <li>
-              <a href="/locations" class="block rounded-lg px-3 py-2 text-sm font-semibold text-brand hover:bg-stone-50">
-                All areas
-              </a>
-            </li>
-          </ul>
-        </details>
-        <a href="/commercial" class="block rounded-lg px-3 py-2.5 text-sm font-medium text-stone-800 hover:bg-stone-50">Commercial</a>
-        <a href="/about" class="block rounded-lg px-3 py-2.5 text-sm font-medium text-stone-800 hover:bg-stone-50">About</a>
-        <div class="grid gap-2 px-1 pt-2">
-          <a href={phoneHref} class={cn(buttonVariants(), "h-11")}>Call {site.phone.display}</a>
-          <a href="/contact" class={cn(buttonVariants({ variant: "outline" }), "h-11")}>Get a Free Quote</a>
-        </div>
+    <div id="mobile-nav" class="hdr-mobile hidden">
+      <ul>
+        {links.slice(0, 2).map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        <li><a href="/locations">Areas</a></li>
+        {links.slice(2).map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+      <div class="hdr-mobile-actions">
+        <a href={phoneHref} class="btn-ind">Call {site.phone.display}</a>
+        <a href="/contact" class="btn-ind is-outline">Get a free quote</a>
       </div>
     </div>
   </nav>
 </header>
+
+<div class="util-strip" role="navigation" aria-label="Quick links">
+  <div class="wrap util-inner">
+    <a href="/pricing" class="util-btn">See our prices</a>
+    <a href={smsHref} class="util-btn">Text us a photo</a>
+    <a href="/locations" class="util-btn">Service areas</a>
+  </div>
+</div>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: #fff;
+    border-bottom: 1px solid #e2e2de;
+  }
+  .hdr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 76px;
+    padding-block: 0.5rem;
+  }
+  .hdr-links {
+    display: none;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 0.25rem;
+    align-items: center;
+  }
+  .hdr-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 0.75rem;
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #161616;
+    text-decoration: none;
+    background: none;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+  }
+  .hdr-link:hover,
+  .hdr-link.is-active {
+    color: #074b39;
+    border-bottom-color: #074b39;
+  }
+  .hdr-menu {
+    z-index: 70;
+    min-width: 15rem;
+    background: #fff;
+    border: 1px solid #161616;
+    border-top: 4px solid #074b39;
+  }
+  .hdr-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0.35rem 0;
+  }
+  .hdr-menu a {
+    display: block;
+    padding: 0.6rem 1rem;
+    font-family: var(--font-ui);
+    font-weight: 600;
+    color: #161616;
+    text-decoration: none;
+  }
+  .hdr-menu a:hover {
+    background: #f3f3f1;
+    color: #074b39;
+  }
+  .hdr-menu-all {
+    border-top: 1px solid #e2e2de;
+  }
+  .hdr-menu-all a {
+    font-weight: 700;
+    color: #074b39;
+  }
+  .hdr-actions {
+    display: none;
+    align-items: center;
+    gap: 1.1rem;
+  }
+  .hdr-phone {
+    font-family: var(--font-ui);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #161616;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .hdr-phone:hover {
+    color: #074b39;
+  }
+  .hdr-burger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: none;
+    border: 0;
+    color: #161616;
+    cursor: pointer;
+  }
+  .hdr-mobile {
+    width: 100%;
+    border-top: 1px solid #e2e2de;
+    padding-block: 0.5rem 1rem;
+  }
+  .hdr-mobile ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .hdr-mobile li a {
+    display: block;
+    padding: 0.8rem 0.25rem;
+    font-family: var(--font-ui);
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #161616;
+    text-decoration: none;
+    border-bottom: 1px solid #ededea;
+  }
+  .hdr-mobile-actions {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 1rem;
+  }
+  @media (min-width: 1024px) {
+    .hdr {
+      flex-wrap: nowrap;
+    }
+    .hdr-links,
+    .hdr-actions {
+      display: flex;
+    }
+    .hdr-burger,
+    .hdr-mobile {
+      display: none !important;
+    }
+  }
+
+  .util-strip {
+    background: #161616;
+  }
+  .util-inner {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    padding-block: 0.55rem;
+    overflow-x: auto;
+  }
+  .util-btn {
+    flex: none;
+    padding: 0.45rem 0.9rem;
+    background: #074b39;
+    color: #fff;
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .util-btn:hover {
+    background: #b58645;
+    color: #161616;
+  }
+  @media (max-width: 520px) {
+    .util-btn {
+      font-size: 0.75rem;
+      padding: 0.4rem 0.6rem;
+    }
+  }
+</style>

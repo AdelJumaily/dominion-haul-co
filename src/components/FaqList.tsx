@@ -24,14 +24,14 @@ export default function FaqList({
       type="single"
       collapsible
       defaultValue={openFirst ? "item-0" : undefined}
-      className="rounded-xl border border-stone-200 bg-white px-5"
+      className="border-t-4 border-[#161616] bg-white px-5"
     >
       {items.map((item, i) => (
         <AccordionItem key={item.q} value={`item-${i}`} className="border-stone-200">
-          <AccordionTrigger className="py-4 text-base font-semibold text-stone-900 hover:no-underline">
+          <AccordionTrigger className="py-5 text-[1.15rem] font-bold text-stone-900 hover:text-[#074b39] hover:no-underline">
             {item.q}
           </AccordionTrigger>
-          <AccordionContent className="text-[0.95rem] leading-relaxed text-stone-600">
+          <AccordionContent className="text-base leading-relaxed text-stone-600">
             <p>{item.a}</p>
           </AccordionContent>
         </AccordionItem>
